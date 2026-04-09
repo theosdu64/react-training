@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>React — Récap complet de formation</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --bg-card: #181a22;
+  --bg-code: #1e2028;
+  --text: #e1e4eb;
+  --text-muted: #8b8fa3;
+  --accent: #6c8cff;
+  --accent-dim: #3d5199;
+  --border: #2a2d3a;
+  --green: #4ade80;
+  --red: #f87171;
+  --orange: #fb923c;
+  --purple: #a78bfa;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 15px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 3rem 0 0.5rem;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+}
+
+h1:first-of-type {
+  font-size: 2.8rem;
+  text-align: center;
+  margin-top: 2rem;
+  margin-bottom: 0.3rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 2.5rem 0 1rem;
+  color: var(--text);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 1.8rem 0 0.8rem;
+  color: var(--purple);
+}
+
+h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.2rem 0 0.5rem;
+  color: var(--text-muted);
+}
+
+p {
+  margin: 0.6rem 0;
+}
+
+blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+  background: var(--bg-card);
+  border-radius: 0 8px 8px 0;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  background: var(--bg-code);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--orange);
+}
+
+pre {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+  position: relative;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: var(--text);
+  font-size: 0.82em;
+  line-height: 1.6;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9em;
+  background: var(--bg-card);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  background: var(--accent-dim);
+  color: white;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+}
+
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: rgba(108, 140, 255, 0.05);
+}
+
+ul, ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+li {
+  margin: 0.3rem 0;
+}
+
+strong {
+  color: var(--green);
+  font-weight: 600;
+}
+
+em {
+  color: var(--text-muted);
+}
+
+@media print {
+  body {
+    background: white;
+    color: #1a1a1a;
+    max-width: 100%;
+  }
+  pre {
+    background: #f5f5f5;
+    border-color: #ddd;
+  }
+  pre code {
+    color: #1a1a1a;
+  }
+  code {
+    background: #f0f0f0;
+    color: #c7254e;
+  }
+  h1 { color: #2563eb; }
+  h3 { color: #7c3aed; }
+  table { font-size: 0.85em; }
+  th { background: #2563eb; }
+}
+</style>
+</head>
+<body>
+<h1 id="react-recap-complet-de-formation">React — Récap complet de formation</h1>
+<blockquote>
+<p>De Angular à React — tout ce qu'il faut savoir pour être opérationnel en entreprise.</p>
+</blockquote>
+<hr />
+<h2 id="1-composants-et-props">1. Composants et Props</h2>
+<h3 id="composant-fonctionnel">Composant fonctionnel</h3>
+<div class="codehilite"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span>
+<span class="w">  </span><span class="nx">age</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span>
+<span class="w">  </span><span class="nx">isOnline</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span>
+<span class="p">}</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">UserCard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">age</span><span class="p">,</span><span class="w"> </span><span class="nx">isOnline</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;{</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="nx">Age</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="nx">age</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">span</span><span class="w"> </span><span class="na">style</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="kt">isOnline</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">&quot;green&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;red&quot;</span><span class="w"> </span><span class="p">}}&gt;</span>
+<span class="w">        </span><span class="p">{</span><span class="nx">isOnline</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">&quot;En ligne&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Hors ligne&quot;</span><span class="p">}</span>
+<span class="w">      </span><span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="nx">UserCard</span>
+</code></pre></div>
+
+<h3 id="equivalences-angular-react">Équivalences Angular → React</h3>
+<table>
+<thead>
+<tr>
+<th>Angular</th>
+<th>React</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@Input()</code></td>
+<td>Props (données)</td>
+</tr>
+<tr>
+<td><code>@Output() + EventEmitter</code></td>
+<td>Props (fonctions callback)</td>
+</tr>
+<tr>
+<td><code>*ngFor</code></td>
+<td><code>.map()</code></td>
+</tr>
+<tr>
+<td><code>*ngIf</code></td>
+<td>Ternaire <code>? :</code> ou <code>&amp;&amp;</code></td>
+</tr>
+<tr>
+<td><code>(click)="fn()"</code></td>
+<td><code>onClick={() =&gt; fn()}</code></td>
+</tr>
+<tr>
+<td><code>[(ngModel)]</code></td>
+<td><code>value={state} onChange={handler}</code></td>
+</tr>
+<tr>
+<td><code>{{ variable }}</code></td>
+<td><code>{variable}</code></td>
+</tr>
+<tr>
+<td>Service injecté</td>
+<td><code>useContext</code> ou Zustand</td>
+</tr>
+<tr>
+<td><code>@ViewChild</code></td>
+<td><code>useRef</code></td>
+</tr>
+<tr>
+<td><code>ngOnInit</code></td>
+<td><code>useEffect(() =&gt; {}, [])</code></td>
+</tr>
+<tr>
+<td><code>ngOnDestroy</code></td>
+<td><code>useEffect return (cleanup)</code></td>
+</tr>
+<tr>
+<td><code>ngOnChanges</code></td>
+<td><code>useEffect(() =&gt; {}, [dep])</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-usestate">2. useState</h2>
+<h3 id="regles-de-base">Règles de base</h3>
+<div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">count</span><span class="p">,</span><span class="w"> </span><span class="nx">setCount</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="mf">0</span><span class="p">)</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">user</span><span class="p">,</span><span class="w"> </span><span class="nx">setUser</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">&lt;</span><span class="nt">User</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="na">null</span><span class="p">&gt;(</span><span class="kc">null</span><span class="p">)</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">todos</span><span class="p">,</span><span class="w"> </span><span class="nx">setTodos</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">&lt;</span><span class="nt">Todo</span><span class="err">[]</span><span class="p">&gt;([])</span>
+</code></pre></div>
+
+<h3 id="callback-vs-valeur-directe">Callback vs valeur directe</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Valeur directe — quand le nouveau state ne dépend pas de l&#39;ancien</span>
+<span class="nx">setCount</span><span class="p">(</span><span class="mf">0</span><span class="p">)</span>
+<span class="nx">setUser</span><span class="p">({</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Alice&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">email</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a@b.com&quot;</span><span class="w"> </span><span class="p">})</span>
+
+<span class="c1">// Callback — quand le nouveau state DÉPEND de l&#39;ancien</span>
+<span class="nx">setCount</span><span class="p">((</span><span class="nx">prev</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">prev</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span>
+<span class="nx">setTodos</span><span class="p">((</span><span class="nx">prev</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">[...</span><span class="nx">prev</span><span class="p">,</span><span class="w"> </span><span class="nx">newTodo</span><span class="p">])</span>
+</code></pre></div>
+
+<h3 id="les-3-patterns-immutables-pour-les-tableaux">Les 3 patterns immutables pour les tableaux</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// AJOUTER</span>
+<span class="nx">setTodos</span><span class="p">((</span><span class="nx">prev</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">[...</span><span class="nx">prev</span><span class="p">,</span><span class="w"> </span><span class="nx">newTodo</span><span class="p">])</span>
+
+<span class="c1">// SUPPRIMER</span>
+<span class="nx">setTodos</span><span class="p">((</span><span class="nx">prev</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">prev</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">el</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">el</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">id</span><span class="p">))</span>
+
+<span class="c1">// MODIFIER</span>
+<span class="nx">setTodos</span><span class="p">((</span><span class="nx">prev</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">  </span><span class="nx">prev</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">el</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">    </span><span class="nx">el</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">el</span><span class="p">,</span><span class="w"> </span><span class="nx">done</span><span class="o">:</span><span class="w"> </span><span class="o">!</span><span class="nx">el</span><span class="p">.</span><span class="nx">done</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">el</span>
+<span class="w">  </span><span class="p">)</span>
+<span class="p">)</span>
+</code></pre></div>
+
+<h3 id="regle-dor-jamais-muter-le-state">⚠️ Règle d'or : JAMAIS muter le state</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// INTERDIT en React</span>
+<span class="nx">todos</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">newTodo</span><span class="p">)</span>
+<span class="nx">todos</span><span class="p">[</span><span class="mf">0</span><span class="p">].</span><span class="nx">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+
+<span class="c1">// TOUJOURS créer une copie</span>
+<span class="nx">setTodos</span><span class="p">([...</span><span class="nx">todos</span><span class="p">,</span><span class="w"> </span><span class="nx">newTodo</span><span class="p">])</span>
+<span class="nx">setTodos</span><span class="p">(</span><span class="nx">todos</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">t</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">t</span><span class="p">,</span><span class="w"> </span><span class="nx">done</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">t</span><span class="p">))</span>
+</code></pre></div>
+
+<hr />
+<h2 id="3-useeffect">3. useEffect</h2>
+<h3 id="les-4-formes">Les 4 formes</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 1. À chaque render (rare, attention)</span>
+<span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;chaque render&quot;</span><span class="p">)</span>
+<span class="p">})</span>
+
+<span class="c1">// 2. Au montage uniquement (= ngOnInit)</span>
+<span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">fetchData</span><span class="p">()</span>
+<span class="p">},</span><span class="w"> </span><span class="p">[])</span>
+
+<span class="c1">// 3. Quand une dépendance change (= ngOnChanges)</span>
+<span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;search a changé:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">search</span><span class="p">)</span>
+<span class="p">},</span><span class="w"> </span><span class="p">[</span><span class="nx">search</span><span class="p">])</span>
+
+<span class="c1">// 4. Cleanup au démontage (= ngOnDestroy)</span>
+<span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setInterval</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;tick&quot;</span><span class="p">),</span><span class="w"> </span><span class="mf">1000</span><span class="p">)</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">clearInterval</span><span class="p">(</span><span class="nx">id</span><span class="p">)</span><span class="w"> </span><span class="c1">// cleanup</span>
+<span class="p">},</span><span class="w"> </span><span class="p">[])</span>
+</code></pre></div>
+
+<h3 id="pattern-fetch-api">Pattern fetch API</h3>
+<div class="codehilite"><pre><span></span><code><span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">fetchData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">setLoading</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">url</span><span class="p">)</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">&quot;Erreur&quot;</span><span class="p">)</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">()</span>
+<span class="w">      </span><span class="nx">setData</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">setError</span><span class="p">(</span><span class="s2">&quot;Erreur de chargement&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">setLoading</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">fetchData</span><span class="p">()</span>
+<span class="p">},</span><span class="w"> </span><span class="p">[</span><span class="nx">url</span><span class="p">])</span>
+</code></pre></div>
+
+<h3 id="cleanup-pattern-timers-listeners">Cleanup pattern (timers, listeners)</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// setInterval</span>
+<span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setInterval</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="mf">1000</span><span class="p">)</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">clearInterval</span><span class="p">(</span><span class="nx">id</span><span class="p">)</span>
+<span class="p">},</span><span class="w"> </span><span class="p">[])</span>
+
+<span class="c1">// addEventListener</span>
+<span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">handler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nb">window</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&quot;resize&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">handler</span><span class="p">)</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">removeEventListener</span><span class="p">(</span><span class="s2">&quot;resize&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">handler</span><span class="p">)</span>
+<span class="p">},</span><span class="w"> </span><span class="p">[])</span>
+</code></pre></div>
+
+<h3 id="regle-useeffect-cest-pour-synchroniser-avec-lexterieur">⚠️ Règle : useEffect c'est pour synchroniser avec l'extérieur</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">API</span><span class="p">,</span><span class="w"> </span><span class="n">timers</span><span class="p">,</span><span class="w"> </span><span class="n">event</span><span class="w"> </span><span class="n">listeners</span><span class="p">,</span><span class="w"> </span><span class="n">DOM</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">useEffect</span>
+<span class="n">Calcul</span><span class="w"> </span><span class="n">basé</span><span class="w"> </span><span class="n">sur</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">simple</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">ou</span><span class="w"> </span><span class="n">useMemo</span>
+</code></pre></div>
+
+<hr />
+<h2 id="4-useref">4. useRef</h2>
+<h3 id="usage-1-acceder-au-dom">Usage 1 — Accéder au DOM</h3>
+<div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">inputRef</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useRef</span><span class="p">&lt;</span><span class="nt">HTMLInputElement</span><span class="p">&gt;(</span><span class="kc">null</span><span class="p">)</span>
+
+<span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">inputRef</span><span class="p">.</span><span class="nx">current</span><span class="o">?</span><span class="p">.</span><span class="nx">focus</span><span class="p">()</span>
+<span class="p">},</span><span class="w"> </span><span class="p">[])</span>
+
+<span class="p">&lt;</span><span class="nt">input</span><span class="w"> </span><span class="na">ref</span><span class="o">=</span><span class="p">{</span><span class="nx">inputRef</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;</span>
+</code></pre></div>
+
+<p>Cas d'usage : focus, scroll, play/pause vidéo, mesurer taille.</p>
+<h3 id="usage-2-valeur-persistante-sans-re-render">Usage 2 — Valeur persistante sans re-render</h3>
+<div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">timerRef</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useRef</span><span class="p">&lt;</span><span class="nt">number</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="na">null</span><span class="p">&gt;(</span><span class="kc">null</span><span class="p">)</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">timerRef</span><span class="p">.</span><span class="nx">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setInterval</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="mf">1000</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">stop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">clearInterval</span><span class="p">(</span><span class="nx">timerRef</span><span class="p">.</span><span class="nx">current</span><span class="o">!</span><span class="p">)</span>
+<span class="w">  </span><span class="nx">timerRef</span><span class="p">.</span><span class="nx">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="quand-utiliser-quoi">Quand utiliser quoi</h3>
+<div class="codehilite"><pre><span></span><code>La valeur s&#39;affiche à l&#39;écran → useState (re-render)
+La valeur est technique/invisible → useRef (pas de re-render)
+</code></pre></div>
+
+<hr />
+<h2 id="5-usecontext">5. useContext</h2>
+<h3 id="creer-le-context">Créer le context</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// context/AuthContext.tsx</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">createContext</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;react&quot;</span>
+
+<span class="kr">type</span><span class="w"> </span><span class="nx">AuthContextType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">email</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">  </span><span class="nx">login</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">email</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span>
+<span class="w">  </span><span class="nx">logout</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span>
+<span class="p">}</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">AuthContext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">createContext</span><span class="p">&lt;</span><span class="nt">AuthContextType</span><span class="p">&gt;({</span>
+<span class="w">  </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="kt">null</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">login</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="nx">logout</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{},</span>
+<span class="p">})</span>
+</code></pre></div>
+
+<h3 id="creer-le-provider">Créer le Provider</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// components/AuthProvider.tsx</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">AuthProvider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">children</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">children</span><span class="o">:</span><span class="w"> </span><span class="kt">React.ReactNode</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">user</span><span class="p">,</span><span class="w"> </span><span class="nx">setUser</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">&lt;</span><span class="nt">User</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="na">null</span><span class="p">&gt;(</span><span class="kc">null</span><span class="p">)</span>
+
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">login</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">email</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setUser</span><span class="p">({</span><span class="w"> </span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">email</span><span class="w"> </span><span class="p">})</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">logout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setUser</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">AuthContext</span><span class="p">.</span><span class="na">Provider</span><span class="w"> </span><span class="na">value</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">user</span><span class="p">,</span><span class="w"> </span><span class="nx">login</span><span class="p">,</span><span class="w"> </span><span class="nx">logout</span><span class="w"> </span><span class="p">}}&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="nx">children</span><span class="p">}</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">AuthContext</span><span class="p">.</span><span class="na">Provider</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="utiliser-dans-un-composant">Utiliser dans un composant</h3>
+<div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">user</span><span class="p">,</span><span class="w"> </span><span class="nx">login</span><span class="p">,</span><span class="w"> </span><span class="nx">logout</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useContext</span><span class="p">(</span><span class="nx">AuthContext</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="wrapper-lapp">Wrapper l'app</h3>
+<div class="codehilite"><pre><span></span><code><span class="p">&lt;</span><span class="nt">AuthProvider</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">App</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="p">&lt;/</span><span class="nt">AuthProvider</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<hr />
+<h2 id="6-usememo-usecallback">6. useMemo + useCallback</h2>
+<h3 id="usememo-cache-un-resultat-de-calcul">useMemo — cache un résultat de calcul</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Recalcule SEULEMENT quand search change</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">filtered</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useMemo</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">contacts</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">    </span><span class="nx">c</span><span class="p">.</span><span class="nx">name</span><span class="p">.</span><span class="nx">toLowerCase</span><span class="p">().</span><span class="nx">includes</span><span class="p">(</span><span class="nx">search</span><span class="p">.</span><span class="nx">toLowerCase</span><span class="p">())</span>
+<span class="w">  </span><span class="p">)</span>
+<span class="p">},</span><span class="w"> </span><span class="p">[</span><span class="nx">search</span><span class="p">])</span>
+</code></pre></div>
+
+<h3 id="usecallback-cache-une-fonction">useCallback — cache une fonction</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// La fonction ne change pas entre les renders</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">handleDelete</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useCallback</span><span class="p">((</span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">setContacts</span><span class="p">((</span><span class="nx">prev</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">prev</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">id</span><span class="p">))</span>
+<span class="p">},</span><span class="w"> </span><span class="p">[])</span>
+</code></pre></div>
+
+<h3 id="reactmemo-cache-un-composant">React.memo — cache un composant</h3>
+<div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">ContactItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">React</span><span class="p">.</span><span class="nx">memo</span><span class="p">(({</span><span class="w"> </span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">onDelete</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;{</span><span class="nx">name</span><span class="p">}</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">onDelete</span><span class="p">}&gt;</span><span class="nx">X</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">})</span>
+</code></pre></div>
+
+<h3 id="quand-les-utiliser">⚠️ Quand les utiliser</h3>
+<div class="codehilite"><pre><span></span><code>Par défaut → PAS de memo/callback
+Liste de 50+ items avec React.memo → useCallback sur les fonctions passées
+Calcul lourd (filtre, tri, 1000+) → useMemo
+Pas de problème de perf visible → tu n&#39;optimises pas
+</code></pre></div>
+
+<hr />
+<h2 id="7-react-router">7. React Router</h2>
+<h3 id="setup">Setup</h3>
+<div class="codehilite"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>react-router-dom
+</code></pre></div>
+
+<h3 id="routes">Routes</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">BrowserRouter</span><span class="p">,</span><span class="w"> </span><span class="nx">Routes</span><span class="p">,</span><span class="w"> </span><span class="nx">Route</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;react-router-dom&quot;</span>
+
+<span class="p">&lt;</span><span class="nt">BrowserRouter</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Navbar</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Routes</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">&quot;/&quot;</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">Home</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">&quot;/users&quot;</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">Users</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">&quot;/users/:id&quot;</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">UserDetail</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">Routes</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">BrowserRouter</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<h3 id="navigation">Navigation</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Link</span><span class="p">,</span><span class="w"> </span><span class="nx">useNavigate</span><span class="p">,</span><span class="w"> </span><span class="nx">useParams</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;react-router-dom&quot;</span>
+
+<span class="c1">// Lien cliquable</span>
+<span class="p">&lt;</span><span class="nt">Link</span><span class="w"> </span><span class="na">to</span><span class="o">=</span><span class="s">&quot;/users&quot;</span><span class="p">&gt;</span><span class="nx">Users</span><span class="p">&lt;/</span><span class="nt">Link</span><span class="p">&gt;</span>
+
+<span class="c1">// Passer des données via le Link</span>
+<span class="p">&lt;</span><span class="nt">Link</span><span class="w"> </span><span class="na">to</span><span class="o">=</span><span class="p">{</span><span class="sb">`/users/</span><span class="si">${</span><span class="nx">id</span><span class="si">}</span><span class="sb">`</span><span class="p">}</span><span class="w"> </span><span class="na">state</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="p">}}&gt;</span><span class="nx">Voir</span><span class="p">&lt;/</span><span class="nt">Link</span><span class="p">&gt;</span>
+
+<span class="c1">// Naviguer par code</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">navigate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useNavigate</span><span class="p">()</span>
+<span class="nx">navigate</span><span class="p">(</span><span class="s2">&quot;/users&quot;</span><span class="p">)</span>
+
+<span class="c1">// Récupérer un paramètre d&#39;URL (/users/42 → id = &quot;42&quot;)</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useParams</span><span class="p">()</span>
+
+<span class="c1">// Récupérer le state passé via Link</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">state</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useLocation</span><span class="p">()</span>
+</code></pre></div>
+
+<h3 id="proteger-une-route">Protéger une route</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Navigate</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;react-router-dom&quot;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useContext</span><span class="p">(</span><span class="nx">AuthContext</span><span class="p">)</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">user</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">Navigate</span><span class="w"> </span><span class="na">to</span><span class="o">=</span><span class="s">&quot;/login&quot;</span><span class="w"> </span><span class="p">/&gt;</span>
+</code></pre></div>
+
+<hr />
+<h2 id="8-react-query-tanstack-query">8. React Query (TanStack Query)</h2>
+<h3 id="setup_1">Setup</h3>
+<div class="codehilite"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>@tanstack/react-query
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="c1">// App.tsx</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">QueryClient</span><span class="p">,</span><span class="w"> </span><span class="nx">QueryClientProvider</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@tanstack/react-query&quot;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">queryClient</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">QueryClient</span><span class="p">()</span>
+
+<span class="p">&lt;</span><span class="nt">QueryClientProvider</span><span class="w"> </span><span class="na">client</span><span class="o">=</span><span class="p">{</span><span class="nx">queryClient</span><span class="p">}&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">App</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="p">&lt;/</span><span class="nt">QueryClientProvider</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<h3 id="fetch-des-donnees">Fetch des données</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useQuery</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@tanstack/react-query&quot;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="nx">isLoading</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useQuery</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">queryKey</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;users&quot;</span><span class="p">],</span><span class="w">          </span><span class="c1">// identifiant du cache</span>
+<span class="w">  </span><span class="nx">queryFn</span><span class="o">:</span><span class="w"> </span><span class="kt">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="c1">// fonction de fetch</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">&quot;/api/users&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">&quot;Erreur&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">()</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">})</span>
+</code></pre></div>
+
+<h3 id="fetch-avec-parametre">Fetch avec paramètre</h3>
+<div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="kt">user</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useQuery</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">queryKey</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;users&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">id</span><span class="p">],</span><span class="w">  </span><span class="c1">// cache différent par id</span>
+<span class="w">  </span><span class="nx">queryFn</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`/api/users/</span><span class="si">${</span><span class="nx">id</span><span class="si">}</span><span class="sb">`</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="nx">r</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">json</span><span class="p">()),</span>
+<span class="p">})</span>
+</code></pre></div>
+
+<h3 id="avantages-vs-useeffect-fetch">Avantages vs useEffect + fetch</h3>
+<div class="codehilite"><pre><span></span><code>✅ Cache automatique (retour instantané sur une page déjà visitée)
+✅ Refetch en arrière-plan
+✅ Retry sur erreur
+✅ Loading/error gérés automatiquement
+✅ Zéro useState/useEffect à écrire
+</code></pre></div>
+
+<hr />
+<h2 id="9-zustand-state-global">9. Zustand (State Global)</h2>
+<h3 id="setup_2">Setup</h3>
+<div class="codehilite"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>zustand
+</code></pre></div>
+
+<h3 id="creer-un-store">Créer un store</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// store/useAuthStore.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">create</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zustand&quot;</span>
+
+<span class="kr">type</span><span class="w"> </span><span class="nx">AuthStore</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">email</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">  </span><span class="nx">login</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">email</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span>
+<span class="w">  </span><span class="nx">logout</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span>
+<span class="p">}</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">useAuthStore</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">create</span><span class="p">&lt;</span><span class="nt">AuthStore</span><span class="p">&gt;((</span><span class="nx">set</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">  </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="kt">null</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">login</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">email</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">set</span><span class="p">({</span><span class="w"> </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">email</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">  </span><span class="nx">logout</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">set</span><span class="p">({</span><span class="w"> </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="kt">null</span><span class="w"> </span><span class="p">}),</span>
+<span class="p">}))</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="nx">useAuthStore</span>
+</code></pre></div>
+
+<h3 id="utiliser-nimporte-ou-sans-provider">Utiliser (n'importe où, sans Provider)</h3>
+<div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">user</span><span class="p">,</span><span class="w"> </span><span class="nx">login</span><span class="p">,</span><span class="w"> </span><span class="nx">logout</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useAuthStore</span><span class="p">()</span>
+</code></pre></div>
+
+<h3 id="selecteurs-performance">Sélecteurs (performance)</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// MAUVAIS — re-render si n&#39;importe quoi change dans le store</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">contacts</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useContactStore</span><span class="p">()</span>
+
+<span class="c1">// BON — re-render seulement quand contacts change</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">contacts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useContactStore</span><span class="p">((</span><span class="nx">state</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">state</span><span class="p">.</span><span class="nx">contacts</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="avec-immer-objets-profonds">Avec immer (objets profonds)</h3>
+<div class="codehilite"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>immer
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">create</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zustand&quot;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">immer</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zustand/middleware/immer&quot;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">useStore</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">create</span><span class="p">&lt;</span><span class="nt">Store</span><span class="p">&gt;()(</span>
+<span class="w">  </span><span class="nx">immer</span><span class="p">((</span><span class="nx">set</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">    </span><span class="nx">contacts</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
+
+<span class="w">    </span><span class="nx">updatePhone</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">phone</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">      </span><span class="nx">set</span><span class="p">((</span><span class="nx">state</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">contact</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">state</span><span class="p">.</span><span class="nx">contacts</span><span class="p">.</span><span class="nx">find</span><span class="p">((</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">id</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">contact</span><span class="p">)</span><span class="w"> </span><span class="nx">contact</span><span class="p">.</span><span class="nx">communication</span><span class="p">.</span><span class="nx">phone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">phone</span>
+<span class="w">        </span><span class="c1">// immer gère l&#39;immutabilité, tu mutes directement</span>
+<span class="w">      </span><span class="p">}),</span>
+<span class="w">  </span><span class="p">}))</span>
+<span class="p">)</span>
+</code></pre></div>
+
+<h3 id="context-vs-zustand">Context vs Zustand</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">Context</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">besoin</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">un</span><span class="w"> </span><span class="n">Provider</span><span class="o">,</span><span class="w"> </span><span class="n">boilerplate</span><span class="o">,</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="n">pour</span><span class="w"> </span><span class="mi">2</span><span class="o">-</span><span class="mi">3</span><span class="w"> </span><span class="n">contexts</span>
+<span class="n">Zustand</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">zéro</span><span class="w"> </span><span class="n">Provider</span><span class="o">,</span><span class="w"> </span><span class="n">simple</span><span class="o">,</span><span class="w"> </span><span class="n">scalable</span><span class="o">,</span><span class="w"> </span><span class="n">recommandé</span><span class="w"> </span><span class="n">pour</span><span class="w"> </span><span class="n">tout</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">reste</span>
+</code></pre></div>
+
+<hr />
+<h2 id="10-react-hook-form-zod">10. React Hook Form + Zod</h2>
+<h3 id="setup_3">Setup</h3>
+<div class="codehilite"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>react-hook-form<span class="w"> </span>zod<span class="w"> </span>@hookform/resolvers
+</code></pre></div>
+
+<h3 id="schema-de-validation-zod">Schéma de validation Zod</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zod&quot;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">firstName</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">min</span><span class="p">(</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Prénom requis&quot;</span><span class="p">),</span>
+<span class="w">  </span><span class="nx">email</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">email</span><span class="p">(</span><span class="s2">&quot;Email invalide&quot;</span><span class="p">),</span>
+<span class="w">  </span><span class="nx">phone</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">min</span><span class="p">(</span><span class="mf">10</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Min 10 caractères&quot;</span><span class="p">).</span><span class="nx">optional</span><span class="p">().</span><span class="nx">or</span><span class="p">(</span><span class="nx">z</span><span class="p">.</span><span class="nx">literal</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)),</span>
+<span class="w">  </span><span class="nx">message</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">min</span><span class="p">(</span><span class="mf">10</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Min 10 caractères&quot;</span><span class="p">).</span><span class="nx">max</span><span class="p">(</span><span class="mf">500</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Max 500&quot;</span><span class="p">),</span>
+<span class="p">})</span>
+
+<span class="kr">type</span><span class="w"> </span><span class="nx">FormData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">infer</span><span class="p">&lt;</span><span class="nt">typeof</span><span class="w"> </span><span class="na">schema</span><span class="p">&gt;</span><span class="w"> </span><span class="c1">// génère le type automatiquement</span>
+</code></pre></div>
+
+<h3 id="formulaire-complet">Formulaire complet</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useForm</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;react-hook-form&quot;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">zodResolver</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@hookform/resolvers/zod&quot;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">register</span><span class="p">,</span><span class="w"> </span><span class="nx">handleSubmit</span><span class="p">,</span><span class="w"> </span><span class="nx">reset</span><span class="p">,</span><span class="w"> </span><span class="nx">control</span><span class="p">,</span><span class="w"> </span><span class="nx">formState</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">errors</span><span class="p">,</span><span class="w"> </span><span class="nx">isSubmitting</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useForm</span><span class="p">&lt;</span><span class="nt">FormData</span><span class="p">&gt;({</span>
+<span class="w">  </span><span class="nx">resolver</span><span class="o">:</span><span class="w"> </span><span class="kt">zodResolver</span><span class="p">(</span><span class="nx">schema</span><span class="p">),</span>
+<span class="w">  </span><span class="nx">defaultValues</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">firstName</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">email</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">phone</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">message</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="p">})</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">onSubmit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="kt">FormData</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;validé:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="p">)</span>
+<span class="w">  </span><span class="nx">reset</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="p">&lt;</span><span class="nt">form</span><span class="w"> </span><span class="na">onSubmit</span><span class="o">=</span><span class="p">{</span><span class="nx">handleSubmit</span><span class="p">(</span><span class="nx">onSubmit</span><span class="p">)}&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">input</span><span class="w"> </span><span class="p">{</span><span class="na">...register</span><span class="err">(&quot;</span><span class="na">firstName</span><span class="err">&quot;)</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">{</span><span class="nx">errors</span><span class="p">.</span><span class="nx">firstName</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;{</span><span class="nx">errors</span><span class="p">.</span><span class="nx">firstName</span><span class="p">.</span><span class="nx">message</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;}</span>
+
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">input</span><span class="w"> </span><span class="p">{</span><span class="na">...register</span><span class="err">(&quot;</span><span class="na">email</span><span class="err">&quot;)</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">{</span><span class="nx">errors</span><span class="p">.</span><span class="nx">email</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;{</span><span class="nx">errors</span><span class="p">.</span><span class="nx">email</span><span class="p">.</span><span class="nx">message</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;}</span>
+
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="w"> </span><span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="nx">isSubmitting</span><span class="p">}&gt;</span><span class="nx">Envoyer</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<h3 id="memo-zod">Mémo Zod</h3>
+<div class="codehilite"><pre><span></span><code><span class="nx">z</span><span class="p">.</span><span class="kt">string</span><span class="p">()</span><span class="w">                  </span><span class="c1">// string</span>
+<span class="nx">z</span><span class="p">.</span><span class="kt">string</span><span class="p">().</span><span class="nx">min</span><span class="p">(</span><span class="mf">1</span><span class="p">)</span><span class="w">           </span><span class="c1">// non vide</span>
+<span class="nx">z</span><span class="p">.</span><span class="kt">string</span><span class="p">().</span><span class="nx">email</span><span class="p">()</span><span class="w">          </span><span class="c1">// email</span>
+<span class="nx">z</span><span class="p">.</span><span class="kt">string</span><span class="p">().</span><span class="nx">regex</span><span class="p">(</span><span class="sr">/.../</span><span class="p">)</span><span class="w">     </span><span class="c1">// regex</span>
+<span class="nx">z</span><span class="p">.</span><span class="kt">string</span><span class="p">().</span><span class="nx">optional</span><span class="p">()</span><span class="w">       </span><span class="c1">// pas obligatoire</span>
+<span class="nx">z</span><span class="p">.</span><span class="kt">number</span><span class="p">().</span><span class="nx">min</span><span class="p">(</span><span class="mf">0</span><span class="p">).</span><span class="nx">max</span><span class="p">(</span><span class="mf">100</span><span class="p">)</span><span class="w">  </span><span class="c1">// nombre</span>
+<span class="nx">z</span><span class="p">.</span><span class="kt">boolean</span><span class="p">()</span><span class="w">                 </span><span class="c1">// booléen</span>
+<span class="nx">z</span><span class="p">.</span><span class="kd">enum</span><span class="p">([</span><span class="s2">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;b&quot;</span><span class="p">])</span><span class="w">          </span><span class="c1">// choix</span>
+<span class="nx">z</span><span class="p">.</span><span class="nx">array</span><span class="p">(</span><span class="nx">z</span><span class="p">.</span><span class="kt">string</span><span class="p">())</span><span class="w">         </span><span class="c1">// tableau</span>
+<span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">})</span><span class="w">           </span><span class="c1">// objet</span>
+</code></pre></div>
+
+<h3 id="memo-react-hook-form">Mémo React Hook Form</h3>
+<div class="codehilite"><pre><span></span><code><span class="nx">register</span><span class="p">(</span><span class="s2">&quot;champ&quot;</span><span class="p">)</span><span class="w">           </span><span class="c1">// connecte un input</span>
+<span class="nx">handleSubmit</span><span class="p">(</span><span class="nx">onSubmit</span><span class="p">)</span><span class="w">       </span><span class="c1">// valide puis appelle onSubmit</span>
+<span class="nx">reset</span><span class="p">()</span><span class="w">                      </span><span class="c1">// vide les champs</span>
+<span class="nx">watch</span><span class="p">(</span><span class="s2">&quot;champ&quot;</span><span class="p">)</span><span class="w">               </span><span class="c1">// écoute en temps réel</span>
+<span class="nx">setValue</span><span class="p">(</span><span class="s2">&quot;champ&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">val</span><span class="p">)</span><span class="w">        </span><span class="c1">// change par code</span>
+<span class="nx">getValues</span><span class="p">()</span><span class="w">                  </span><span class="c1">// récupère tout</span>
+<span class="nx">formState</span><span class="p">.</span><span class="nx">errors</span><span class="w">             </span><span class="c1">// erreurs</span>
+<span class="nx">formState</span><span class="p">.</span><span class="nx">isSubmitting</span><span class="w">        </span><span class="c1">// en cours d&#39;envoi</span>
+<span class="nx">formState</span><span class="p">.</span><span class="nx">isDirty</span><span class="w">             </span><span class="c1">// modifié</span>
+<span class="nx">formState</span><span class="p">.</span><span class="nx">isValid</span><span class="w">             </span><span class="c1">// tout valide</span>
+</code></pre></div>
+
+<hr />
+<h2 id="11-tests-react-testing-library">11. Tests (React Testing Library)</h2>
+<h3 id="setup_4">Setup</h3>
+<div class="codehilite"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>-D<span class="w"> </span>vitest<span class="w"> </span>@testing-library/react<span class="w"> </span>@testing-library/jest-dom<span class="w"> </span>@testing-library/user-event<span class="w"> </span>jsdom
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="c1">// vitest.config.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">defineConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;vitest/config&quot;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="nx">defineConfig</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">test</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">globals</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">environment</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;jsdom&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">setupFiles</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;./src/test/setup.ts&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">})</span>
+
+<span class="c1">// src/test/setup.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="s2">&quot;@testing-library/jest-dom&quot;</span>
+</code></pre></div>
+
+<h3 id="exemple-de-test-complet">Exemple de test complet</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">render</span><span class="p">,</span><span class="w"> </span><span class="nx">screen</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@testing-library/react&quot;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">userEvent</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@testing-library/user-event&quot;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">describe</span><span class="p">,</span><span class="w"> </span><span class="nx">it</span><span class="p">,</span><span class="w"> </span><span class="nx">expect</span><span class="p">,</span><span class="w"> </span><span class="nx">vi</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;vitest&quot;</span>
+
+<span class="nx">describe</span><span class="p">(</span><span class="s2">&quot;LoginForm&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s2">&quot;appelle onLogin avec les bonnes valeurs&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">mockLogin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">vi</span><span class="p">.</span><span class="nx">fn</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">userEvent</span><span class="p">.</span><span class="nx">setup</span><span class="p">()</span>
+<span class="w">    </span><span class="nx">render</span><span class="p">(&lt;</span><span class="nt">LoginForm</span><span class="w"> </span><span class="na">onLogin</span><span class="o">=</span><span class="p">{</span><span class="nx">mockLogin</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;)</span>
+
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="kr">type</span><span class="p">(</span><span class="nx">screen</span><span class="p">.</span><span class="nx">getByLabelText</span><span class="p">(</span><span class="s2">&quot;Email&quot;</span><span class="p">),</span><span class="w"> </span><span class="s2">&quot;test@mail.com&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="kr">type</span><span class="p">(</span><span class="nx">screen</span><span class="p">.</span><span class="nx">getByLabelText</span><span class="p">(</span><span class="s2">&quot;Mot de passe&quot;</span><span class="p">),</span><span class="w"> </span><span class="s2">&quot;123456&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="nx">click</span><span class="p">(</span><span class="nx">screen</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">&quot;button&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Se connecter&quot;</span><span class="w"> </span><span class="p">}))</span>
+
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">mockLogin</span><span class="p">).</span><span class="nx">toHaveBeenCalledWith</span><span class="p">(</span><span class="s2">&quot;test@mail.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;123456&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">})</span>
+<span class="p">})</span>
+</code></pre></div>
+
+<h3 id="memo-selecteurs-par-priorite">Mémo sélecteurs (par priorité)</h3>
+<div class="codehilite"><pre><span></span><code><span class="nx">screen</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">&quot;button&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Envoyer&quot;</span><span class="w"> </span><span class="p">})</span><span class="w">  </span><span class="c1">// le meilleur</span>
+<span class="nx">screen</span><span class="p">.</span><span class="nx">getByLabelText</span><span class="p">(</span><span class="s2">&quot;Email&quot;</span><span class="p">)</span><span class="w">                     </span><span class="c1">// par label</span>
+<span class="nx">screen</span><span class="p">.</span><span class="nx">getByPlaceholderText</span><span class="p">(</span><span class="s2">&quot;Recherche...&quot;</span><span class="p">)</span><span class="w">         </span><span class="c1">// par placeholder</span>
+<span class="nx">screen</span><span class="p">.</span><span class="nx">getByText</span><span class="p">(</span><span class="s2">&quot;Bienvenue&quot;</span><span class="p">)</span><span class="w">                      </span><span class="c1">// par texte</span>
+<span class="nx">screen</span><span class="p">.</span><span class="nx">getByTestId</span><span class="p">(</span><span class="s2">&quot;mon-id&quot;</span><span class="p">)</span><span class="w">                       </span><span class="c1">// dernier recours</span>
+
+<span class="c1">// get = throw si pas trouvé</span>
+<span class="c1">// query = retourne null si pas trouvé</span>
+<span class="c1">// find = attend (async) que l&#39;élément apparaisse</span>
+</code></pre></div>
+
+<h3 id="memo-actions">Mémo actions</h3>
+<div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">userEvent</span><span class="p">.</span><span class="nx">setup</span><span class="p">()</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="nx">click</span><span class="p">(</span><span class="nx">element</span><span class="p">)</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="kr">type</span><span class="p">(</span><span class="nx">input</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;texte&quot;</span><span class="p">)</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="nx">clear</span><span class="p">(</span><span class="nx">input</span><span class="p">)</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="nx">selectOptions</span><span class="p">(</span><span class="nx">select</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;a&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="memo-assertions">Mémo assertions</h3>
+<div class="codehilite"><pre><span></span><code><span class="nx">expect</span><span class="p">(</span><span class="nx">el</span><span class="p">).</span><span class="nx">toBeInTheDocument</span><span class="p">()</span>
+<span class="nx">expect</span><span class="p">(</span><span class="nx">el</span><span class="p">).</span><span class="nx">toHaveTextContent</span><span class="p">(</span><span class="s2">&quot;X&quot;</span><span class="p">)</span>
+<span class="nx">expect</span><span class="p">(</span><span class="nx">el</span><span class="p">).</span><span class="nx">toBeDisabled</span><span class="p">()</span>
+<span class="nx">expect</span><span class="p">(</span><span class="nx">el</span><span class="p">).</span><span class="nx">toHaveValue</span><span class="p">(</span><span class="s2">&quot;X&quot;</span><span class="p">)</span>
+<span class="nx">expect</span><span class="p">(</span><span class="nx">mockFn</span><span class="p">).</span><span class="nx">toHaveBeenCalledWith</span><span class="p">(</span><span class="nx">x</span><span class="p">)</span>
+<span class="nx">expect</span><span class="p">(</span><span class="nx">mockFn</span><span class="p">).</span><span class="nx">toHaveBeenCalledTimes</span><span class="p">(</span><span class="nx">n</span><span class="p">)</span>
+</code></pre></div>
+
+<hr />
+<h2 id="12-structure-de-projet-widget-3dexperience">12. Structure de projet (Widget 3DEXPERIENCE)</h2>
+<div class="codehilite"><pre><span></span><code><span class="nx">src</span><span class="o">/</span>
+<span class="err">├──</span><span class="w"> </span><span class="kn">api</span><span class="o">/</span><span class="w">           </span><span class="err">→</span><span class="w"> </span><span class="nx">Appels</span><span class="w"> </span><span class="nx">API</span><span class="w"> </span><span class="p">(</span><span class="nx">fetch</span><span class="p">,</span><span class="w"> </span><span class="nx">endpoints</span><span class="p">)</span>
+<span class="err">├──</span><span class="w"> </span><span class="nx">components</span><span class="o">/</span><span class="w">    </span><span class="err">→</span><span class="w"> </span><span class="nx">UI</span><span class="w"> </span><span class="nx">pure</span><span class="w"> </span><span class="nx">réutilisable</span><span class="w"> </span><span class="p">(</span><span class="nx">Button</span><span class="p">,</span><span class="w"> </span><span class="nx">SearchInput</span><span class="p">)</span>
+<span class="err">├──</span><span class="w"> </span><span class="nx">features</span><span class="o">/</span><span class="w">      </span><span class="err">→</span><span class="w"> </span><span class="nx">Composants</span><span class="w"> </span><span class="nx">métier</span><span class="w"> </span><span class="p">(</span><span class="nx">PartList</span><span class="p">,</span><span class="w"> </span><span class="nx">PartDetail</span><span class="p">)</span>
+<span class="err">├──</span><span class="w"> </span><span class="nx">hooks</span><span class="o">/</span><span class="w">         </span><span class="err">→</span><span class="w"> </span><span class="nx">Custom</span><span class="w"> </span><span class="nx">hooks</span><span class="w"> </span><span class="p">(</span><span class="nx">useFetch</span><span class="p">,</span><span class="w"> </span><span class="nx">useDebounce</span><span class="p">)</span>
+<span class="err">├──</span><span class="w"> </span><span class="nx">store</span><span class="o">/</span><span class="w">         </span><span class="err">→</span><span class="w"> </span><span class="nx">Zustand</span><span class="w"> </span><span class="nx">stores</span><span class="w"> </span><span class="p">(</span><span class="nx">usePartStore</span><span class="p">)</span>
+<span class="err">├──</span><span class="w"> </span><span class="nx">types</span><span class="o">/</span><span class="w">         </span><span class="err">→</span><span class="w"> </span><span class="nx">Types</span><span class="w"> </span><span class="nx">TypeScript</span><span class="w"> </span><span class="p">(</span><span class="nx">Part</span><span class="p">,</span><span class="w"> </span><span class="nx">Document</span><span class="p">)</span>
+<span class="err">├──</span><span class="w"> </span><span class="nx">utils</span><span class="o">/</span><span class="w">         </span><span class="err">→</span><span class="w"> </span><span class="nx">Fonctions</span><span class="w"> </span><span class="nx">pures</span><span class="w"> </span><span class="p">(</span><span class="nx">formatDate</span><span class="p">,</span><span class="w"> </span><span class="nx">sortBy</span><span class="p">)</span>
+<span class="err">├──</span><span class="w"> </span><span class="nx">test</span><span class="o">/</span><span class="w">          </span><span class="err">→</span><span class="w"> </span><span class="nx">Setup</span><span class="w"> </span><span class="nx">des</span><span class="w"> </span><span class="nx">tests</span>
+<span class="err">├──</span><span class="w"> </span><span class="nx">App</span><span class="p">.</span><span class="nx">tsx</span><span class="w">        </span><span class="err">→</span><span class="w"> </span><span class="nx">Point</span><span class="w"> </span><span class="nx">d</span><span class="err">&#39;</span><span class="nx">entrée</span><span class="w"> </span><span class="nx">du</span><span class="w"> </span><span class="nx">widget</span>
+<span class="err">└──</span><span class="w"> </span><span class="nx">main</span><span class="p">.</span><span class="nx">tsx</span>
+</code></pre></div>
+
+<h3 id="regle-de-rangement">Règle de rangement</h3>
+<div class="codehilite"><pre><span></span><code><span class="nx">Appel</span><span class="w"> </span><span class="nx">API</span><span class="w"> </span><span class="p">?</span><span class="w">                    </span><span class="err">→</span><span class="w"> </span><span class="kn">api</span><span class="o">/</span>
+<span class="nx">Composant</span><span class="w"> </span><span class="nx">UI</span><span class="w"> </span><span class="nx">réutilisable</span><span class="w"> </span><span class="p">?</span><span class="w">    </span><span class="err">→</span><span class="w"> </span><span class="nx">components</span><span class="o">/</span>
+<span class="nx">Composant</span><span class="w"> </span><span class="nx">métier</span><span class="w"> </span><span class="nx">spécifique</span><span class="w"> </span><span class="p">?</span><span class="w">  </span><span class="err">→</span><span class="w"> </span><span class="nx">features</span><span class="o">/</span>
+<span class="nx">Hook</span><span class="w"> </span><span class="nx">réutilisable</span><span class="w"> </span><span class="p">?</span><span class="w">            </span><span class="err">→</span><span class="w"> </span><span class="nx">hooks</span><span class="o">/</span>
+<span class="nx">Store</span><span class="w"> </span><span class="nx">Zustand</span><span class="w"> </span><span class="p">?</span><span class="w">                </span><span class="err">→</span><span class="w"> </span><span class="nx">store</span><span class="o">/</span>
+<span class="nx">Type</span><span class="w"> </span><span class="nx">TypeScript</span><span class="w"> </span><span class="p">?</span><span class="w">              </span><span class="err">→</span><span class="w"> </span><span class="nx">types</span><span class="o">/</span>
+<span class="nx">Fonction</span><span class="w"> </span><span class="nx">pure</span><span class="w"> </span><span class="nx">sans</span><span class="w"> </span><span class="nx">React</span><span class="w"> </span><span class="p">?</span><span class="w">     </span><span class="err">→</span><span class="w"> </span><span class="nx">utils</span><span class="o">/</span>
+</code></pre></div>
+
+<hr />
+<h2 id="13-les-erreurs-classiques-a-eviter">13. Les erreurs classiques à éviter</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ❌ Muter le state</span>
+<span class="nx">todos</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">newTodo</span><span class="p">)</span>
+
+<span class="c1">// ❌ Oublier la key dans un .map()</span>
+<span class="p">{</span><span class="nx">todos</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">t</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;{</span><span class="nx">t</span><span class="p">.</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;)}</span>
+
+<span class="c1">// ❌ Appeler une fonction au lieu de la passer</span>
+<span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">handleClick</span><span class="p">()}&gt;</span><span class="w">  </span><span class="c1">// exécute au render</span>
+<span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">handleClick</span><span class="p">}&gt;</span><span class="w">    </span><span class="c1">// exécute au clic</span>
+
+<span class="c1">// ❌ useEffect sans dépendances (boucle infinie)</span>
+<span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fetchData</span><span class="p">()</span><span class="w"> </span><span class="p">})</span><span class="w">  </span><span class="c1">// relance à chaque render</span>
+
+<span class="c1">// ❌ Oublier le cleanup</span>
+<span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">setInterval</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="mf">1000</span><span class="p">)</span><span class="w">  </span><span class="c1">// fuite mémoire</span>
+<span class="p">},</span><span class="w"> </span><span class="p">[])</span>
+
+<span class="c1">// ❌ any partout</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="nx">setData</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">&lt;</span><span class="nt">any</span><span class="p">&gt;([])</span><span class="w">  </span><span class="c1">// type correctement</span>
+
+<span class="c1">// ❌ useState pour une valeur dérivée</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">filtered</span><span class="p">,</span><span class="w"> </span><span class="nx">setFiltered</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(...)</span><span class="w">  </span><span class="c1">// juste un const</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">filtered</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">todos</span><span class="p">.</span><span class="nx">filter</span><span class="p">(...)</span><span class="w">              </span><span class="c1">// suffisant</span>
+</code></pre></div>
+
+<hr />
+<h2 id="14-commandes-utiles">14. Commandes utiles</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Créer un projet</span>
+npm<span class="w"> </span>create<span class="w"> </span>vite@latest<span class="w"> </span>mon-projet<span class="w"> </span>--<span class="w"> </span>--template<span class="w"> </span>react-ts
+
+<span class="c1"># Installer les dépendances courantes</span>
+npm<span class="w"> </span>install<span class="w"> </span>react-router-dom
+npm<span class="w"> </span>install<span class="w"> </span>@tanstack/react-query
+npm<span class="w"> </span>install<span class="w"> </span>zustand<span class="w"> </span>immer
+npm<span class="w"> </span>install<span class="w"> </span>react-hook-form<span class="w"> </span>zod<span class="w"> </span>@hookform/resolvers
+npm<span class="w"> </span>install<span class="w"> </span>-D<span class="w"> </span>vitest<span class="w"> </span>@testing-library/react<span class="w"> </span>@testing-library/jest-dom<span class="w"> </span>@testing-library/user-event<span class="w"> </span>jsdom
+
+<span class="c1"># Dev</span>
+npm<span class="w"> </span>run<span class="w"> </span>dev
+
+<span class="c1"># Tests</span>
+npx<span class="w"> </span>vitest
+
+<span class="c1"># Build production</span>
+npm<span class="w"> </span>run<span class="w"> </span>build
+</code></pre></div>
+</body>
+</html>
