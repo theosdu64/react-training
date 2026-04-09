@@ -1,0 +1,47 @@
+src/
+├── api/                    # Appels API centralisés
+│   ├── client.ts           # Config fetch de base (headers, token, baseURL)
+│   ├── parts.ts            # Endpoints liés aux pièces
+│   └── documents.ts        # Endpoints liés aux documents
+│
+├── components/             # Composants réutilisables (UI pure)
+│   ├── Button.tsx
+│   ├── SearchInput.tsx
+│   ├── DataTable.tsx
+│   ├── LoadingSpinner.tsx
+│   └── ErrorMessage.tsx
+│
+├── features/               # Composants métier (logique spécifique)
+│   ├── PartList/
+│   │   ├── PartList.tsx
+│   │   ├── PartItem.tsx
+│   │   └── PartFilters.tsx
+│   └── PartDetail/
+│       ├── PartDetail.tsx
+│       ├── PartProperties.tsx
+│       └── PartHistory.tsx
+│
+├── hooks/                  # Custom hooks
+│   ├── useFetch.ts
+│   ├── useDebounce.ts
+│   └── useParts.ts
+│
+├── store/                  # Zustand stores
+│   ├── usePartStore.ts
+│   └── useSettingsStore.ts
+│
+├── types/                  # Types TypeScript
+│   ├── Part.ts
+│   ├── Document.ts
+│   └── Api.ts
+│
+├── utils/                  # Fonctions utilitaires pures
+│   ├── formatDate.ts
+│   ├── sortBy.ts
+│   └── filterContacts.ts
+│
+├── test/
+│   └── setup.ts
+│
+├── App.tsx                 # Point d'entrée du widget
+└── main.tsx

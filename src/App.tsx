@@ -5,6 +5,9 @@ import Home from "./components/navComponent/Home";
 import User from "./components/navComponent/User";
 import UserDetail from "./components/navComponent/UserDetail";
 import Navbar from "./components/navComponent/Navbar";
+import ContactSearchCallBack from "./components/useCallback/useCallBackTest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+// import ContactSearch from "./components/useMemo/contactSearch";
 // import AuthProvider from "./components/useContextAuth/components/AuthProvider";
 // import LoginForm from "./components/useContextAuth/userComponent/LoginForm";
 // import UserProfil from "./components/useContextAuth/userComponent/UserProfil";
@@ -21,16 +24,21 @@ import Navbar from "./components/navComponent/Navbar";
 
 export function App() {
 
+  const queryClient = new QueryClient()
+
   return (
     <div>
+    <QueryClientProvider client={queryClient} > 
     <BrowserRouter>
     <Navbar />
      <Routes>
       <Route path="/" element={<Home />} ></Route>
       <Route path="/users" element={<User />} ></Route>
       <Route path="/users/:id" element={<UserDetail />} ></Route>
+      <Route path="/cback" element={<ContactSearchCallBack />} ></Route>
      </Routes>
     </BrowserRouter>
+    </QueryClientProvider>
     </div>
   )
 

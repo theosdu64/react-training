@@ -1,0 +1,59 @@
+npm install -D vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom
+
+vite config : 
+
+/// <reference types="vitest" />
+import { defineConfig } from "vite"
+import react from "@vitejs/plugin-react"
+
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    globals: true,
+    environment: "jsdom",
+    setupFiles: "./src/test/setup.ts",
+  },
+})
+
+
+////////////////////////////////////////////////////////////
+Mémo des sélecteurs (comment trouver un élément) :
+
+// Par priorité (du plus recommandé au moins)
+screen.getByRole("button", { name: "Envoyer" })  // rôle + texte
+screen.getByLabelText("Email")                     // par le label
+screen.getByPlaceholderText("Recherche...")         // par le placeholder
+screen.getByText("Bienvenue")                      // par le texte
+screen.getByTestId("mon-composant")                // dernier recours
+
+// get vs query vs find
+screen.getByText("X")    // throw si pas trouvé
+screen.queryByText("X")  // retourne null si pas trouvé
+screen.findByText("X")   // attend (async) que l'élément apparaisse
+
+
+////////////////////////////////////////////
+Mémo des actions utilisateur :
+tsxconst user = userEvent.setup()
+
+await user.click(element)              // clic
+await user.type(input, "texte")        // taper du texte
+await user.clear(input)                // vider un input
+await user.selectOptions(select, "a")  // sélectionner une option
+await user.hover(element)              // survoler
+await user.tab()  
+
+/////////////////////////////////////////////////////
+
+Mémo des assertions :
+tsxexpect(element).toBeInTheDocument()      // existe dans le DOM
+expect(element).not.toBeInTheDocument()  // n'existe pas
+expect(element).toHaveTextContent("X")   // contient le texte
+expect(element).toBeDisabled()           // désactivé
+expect(element).toBeEnabled()            // activé
+expect(element).toHaveValue("X")         // valeur d'un input
+expect(element).toBeVisible()            // visible à l'écran
+expect(element).toHaveClass("active")    // a la classe CSS
+expect(mockFn).toHaveBeenCalled()        // la mock a été appelée
+expect(mockFn).toHaveBeenCalledWith(x)   // appelée avec ces args
+expect(mockFn).toHaveBeenCalledTimes(n)  // appelée n fois
