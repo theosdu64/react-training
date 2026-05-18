@@ -1,0 +1,28 @@
+npm install react-hook-form zod @hookform/resolvers
+
+register("champ")      // connecte un input au formulaire
+handleSubmit(onSubmit)  // valide avec Zod puis appelle onSubmit
+reset()                 // vide tous les champs
+watch("champ")          // écoute la valeur en temps réel
+setValue("champ", val)  // change une valeur par code
+getValues()             // récupère toutes les valeurs
+formState.errors        // les erreurs de validation
+formState.isSubmitting  // true pendant la soumission
+formState.isDirty       // true si le user a modifié quelque chose
+formState.isValid       // true si tout est valide
+
+
+z.string()                    // string requis
+z.string().min(1, "msg")      // non vide
+z.string().email("msg")       // format email
+z.string().min(5).max(100)    // longueur
+z.string().regex(/^[0-9]+$/)  // regex
+z.string().optional()         // pas obligatoire
+z.number().min(0).max(100)    // nombre entre 0 et 100
+z.boolean()                   // booléen
+z.enum(["a", "b", "c"])       // valeur parmi une liste
+z.array(z.string())           // tableau de strings
+z.object({ ... })             // objet imbriqué
+
+// Combiner
+z.string().optional().or(z.literal(""))  // optionnel OU vide

@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>React — Récap complet de formation</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --bg-card: #181a22;
+  --bg-code: #1e2028;
+  --text: #e1e4eb;
+  --text-muted: #8b8fa3;
+  --accent: #6c8cff;
+  --accent-dim: #3d5199;
+  --border: #2a2d3a;
+  --green: #4ade80;
+  --red: #f87171;
+  --orange: #fb923c;
+  --purple: #a78bfa;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 15px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 3rem 0 0.5rem;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+}
+
+h1:first-of-type {
+  font-size: 2.8rem;
+  text-align: center;
+  margin-top: 2rem;
+  margin-bottom: 0.3rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 2.5rem 0 1rem;
+  color: var(--text);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 1.8rem 0 0.8rem;
+  color: var(--purple);
+}
+
+h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.2rem 0 0.5rem;
+  color: var(--text-muted);
+}
+
+p {
+  margin: 0.6rem 0;
+}
+
+blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+  background: var(--bg-card);
+  border-radius: 0 8px 8px 0;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  background: var(--bg-code);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--orange);
+}
+
+pre {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+  position: relative;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: var(--text);
+  font-size: 0.82em;
+  line-height: 1.6;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9em;
+  background: var(--bg-card);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  background: var(--accent-dim);
+  color: white;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+}
+
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: rgba(108, 140, 255, 0.05);
+}
+
+ul, ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+li {
+  margin: 0.3rem 0;
+}
+
+strong {
+  color: var(--green);
+  font-weight: 600;
+}
+
+em {
+  color: var(--text-muted);
+}
+
+@media print {
+  body {
+    background: white;
+    color: #1a1a1a;
+    max-width: 100%;
+  }
+  pre {
+    background: #f5f5f5;
+    border-color: #ddd;
+  }
+  pre code {
+    color: #1a1a1a;
+  }
+  code {
+    background: #f0f0f0;
+    color: #c7254e;
+  }
+  h1 { color: #2563eb; }
+  h3 { color: #7c3aed; }
+  table { font-size: 0.85em; }
+  th { background: #2563eb; }
+}
+</style>
+</head>
+<body>
+<h1 id="react-recap-complet-de-formation">React — Récap complet de formation</h1>
+<blockquote>
+<p>De Angular à React — tout ce qu'il faut savoir pour être opérationnel en entreprise.</p>
+</blockquote>
+<hr />
+
+<h2>Sommaire</h2>
+<ol>
+    <li><a href="#composants-props">Composants et Props</a></li>
+    <li><a href="#use-state">useState</a></li>
+    <li><a href="#use-effect">useEffect</a></li>
+    <li><a href="#use-ref">useRef</a></li>
+    <li><a href="#use-context">useContext</a></li>
+    <li><a href="#use-memo-callback">useMemo / useCallback / React.memo</a></li>
+    <li><a href="#custom-hooks">Custom hooks</a></li>
+    <li><a href="#router">React Router</a></li>
+    <li><a href="#react-query">React Query (TanStack Query)</a></li>
+    <li><a href="#zustand">Zustand + immer</a></li>
+    <li><a href="#hook-form">React Hook Form + Zod</a></li>
+    <li><a href="#tests">Tests (React Testing Library)</a></li>
+    <li><a href="#structure">Structure de projet</a></li>
+    <li><a href="#map-list">Afficher une liste avec .map()</a></li>
+    <li><a href="#filter-search">Filtrer une liste avec une search bar</a></li>
+    <li><a href="#multi-filters">Filtrer avec plusieurs critères combinés</a></li>
+    <li><a href="#multi-conditions">Gérer plusieurs conditions et returns</a></li>
+    <li><a href="#pagination-client">Gestion d'une pagination</a></li>
+    <li><a href="#pagination-refacto">Refacto : la même pagination, simplifiée</a></li>
+    <li><a href="#fetch-states">Pattern fetch : 4 états (loading / error / no data / ok)</a></li>
+    <li><a href="#switch-status">Switch sur un status (couleur dynamique)</a></li>
+    <li><a href="#lifting-state">Lifting state up : faire communiquer les composants</a></li>
+    <li><a href="#typing-props">Typer les props avec TypeScript</a></li>
+    <li><a href="#color-picker">Pattern complet : liste de boutons (ColorPicker)</a></li>
+</ol>
+
+<hr />
+
+<h2>1. Composants et Props</h2>
+<h3 id="composants-props">Composants et Props</h3>
+
+<h4>Composant fonctionnel simple</h4>
+<pre><code>type Props = {
+  name: string
+  age: number
+  isOnline: boolean
+}
+
+const UserCard = ({ name, age, isOnline }: Props) => {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;p&gt;Age: {age}&lt;/p&gt;
+      &lt;span style={{ color: isOnline ? "green" : "red" }}&gt;
+        {isOnline ? "En ligne" : "Hors ligne"}
+      &lt;/span&gt;
+    &lt;/div&gt;
+  )
+}
+
+export default UserCard</code></pre>
+
+<h4>Équivalences Angular → React</h4>
+<table>
+<thead>
+<tr>
+<th>Angular</th>
+<th>React</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@Input()</code></td>
+<td>Props (données)</td>
+</tr>
+<tr>
+<td><code>@Output() + EventEmitter</code></td>
+<td>Props (fonctions callback)</td>
+</tr>
+<tr>
+<td><code>*ngFor</code></td>
+<td><code>.map()</code></td>
+</tr>
+<tr>
+<td><code>*ngIf</code></td>
+<td>Ternaire <code>? :</code> ou <code>&amp;&amp;</code></td>
+</tr>
+<tr>
+<td><code>(click)="fn()"</code></td>
+<td><code>onClick={() => fn()}</code></td>
+</tr>
+<tr>
+<td><code>[(ngModel)]</code></td>
+<td><code>value={state} onChange={handler}</code></td>
+</tr>
+<tr>
+<td><code>{{ variable }}</code></td>
+<td><code>{variable}</code></td>
+</tr>
+<tr>
+<td>Service injecté</td>
+<td><code>useContext</code> ou Zustand</td>
+</tr>
+<tr>
+<td><code>@ViewChild</code></td>
+<td><code>useRef</code></td>
+</tr>
+<tr>
+<td><code>ngOnInit</code></td>
+<td><code>useEffect(() => {}, [])</code></td>
+</tr>
+<tr>
+<td><code>ngOnDestroy</code></td>
+<td><code>useEffect return (cleanup)</code></td>
+</tr>
+<tr>
+<td><code>ngOnChanges</code></td>
+<td><code>useEffect(() => {}, [dep])</code></td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+
+<h2>2. useState</h2>
+<h3 id="use-state">useState</h3>
+
+<h4>Règles de base</h4>
+<pre><code>const [count, setCount] = useState(0)
+const [user, setUser] = useState&lt;User | null&gt;(null)
+const [todos, setTodos] = useState&lt;Todo[]&gt;([])</code></pre>
+
+<h4>Callback vs valeur directe</h4>
+<pre><code>// Valeur directe — quand le nouveau state ne dépend pas de l'ancien
+setCount(0)
+setUser({ name: "Alice", email: "a@b.com" })
+
+// Callback — quand le nouveau state DÉPEND de l'ancien
+setCount((prev) => prev + 1)
+setTodos((prev) => [...prev, newTodo])</code></pre>
+
+<h4>Les 3 patterns immutables pour les tableaux</h4>
+<pre><code>// AJOUTER
+setTodos((prev) => [...prev, newTodo])
+
+// SUPPRIMER
+setTodos((prev) => prev.filter((el) => el.id !== id))
+
+// MODIFIER
+setTodos((prev) =>
+  prev.map((el) =>
+    el.id === id ? { ...el, done: !el.done } : el
+  )
+)</code></pre>
+
+<h4>⚠️ Règle d'or : JAMAIS muter le state</h4>
+<pre><code>// INTERDIT en React
+todos.push(newTodo)
+todos[0].done = true
+
+// TOUJOURS créer une copie
+setTodos([...todos, newTodo])
+setTodos(todos.map(t => t.id === id ? { ...t, done: true } : t))</code></pre>
+
+<h2>Patterns avec les méthodes de tableau</h2>
+
+<h3 id="map-list">Afficher une liste avec .map()</h3>
+
+<p>L'équivalent du <code>*ngFor</code> d'Angular. On itère sur un tableau et on retourne du JSX pour chaque élément.</p>
+
+<pre><code>&lt;ul&gt;
+    {users.map((user) => (
+        &lt;li key={user.id}&gt;{user.name}&lt;/li&gt;
+    ))}
+&lt;/ul&gt;</code></pre>
+
+<p><strong>Points clés :</strong></p>
+<ul>
+    <li>Les accolades <code>{ }</code> permettent d'injecter du JS dans le JSX.</li>
+    <li>Les parenthèses <code>(...)</code> après la flèche retournent directement le JSX (pas besoin de <code>return</code>). Avec des accolades <code>{...}</code>, il faut un <code>return</code> explicite.</li>
+    <li>La prop <code>key</code> est <strong>obligatoire</strong> sur l'élément racine de chaque itération. Utilise un identifiant stable et unique (<code>user.id</code>), <strong>pas l'index</strong> du tableau sauf si la liste est statique.</li>
+</ul>
+
+<p>Variante avec plusieurs lignes par item :</p>
+
+<pre><code>&lt;ul&gt;
+    {users.map((user) => (
+        &lt;li key={user.id}&gt;
+            &lt;strong&gt;{user.name}&lt;/strong&gt; — {user.email}
+        &lt;/li&gt;
+    ))}
+&lt;/ul&gt;</code></pre>
+
+<h3 id="filter-search">Filtrer une liste avec une search bar</h3>
+
+<p>Pattern classique : un <code>useState</code> pour la valeur de l'input, un <code>.filter()</code> pour la liste affichée. <strong>L'input doit toujours rester monté</strong>, sinon tu perds le focus à chaque frappe.</p>
+
+<pre><code>const [search, setSearch] = useState("")
+
+const filtered = widgets.filter((el) =>
+    el.name.toLowerCase().includes(search.toLowerCase())
+)
+
+return (
+    &lt;div&gt;
+        &lt;input
+            type="text"
+            placeholder="Rechercher..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+        /&gt;
+
+        {filtered.map((el) => (
+            &lt;div key={el.id}&gt;
+                &lt;p&gt;{el.name}&lt;/p&gt;
+            &lt;/div&gt;
+        ))}
+    &lt;/div&gt;
+)</code></pre>
+
+<p><strong>Astuce :</strong> quand <code>search</code> est vide, <code>"".includes("")</code> renvoie <code>true</code> pour toutes les chaînes — donc <code>filtered</code> contient déjà tous les widgets. Pas besoin de condition <code>if (search === "")</code>.</p>
+
+<hr>
+
+<h3 id="multi-filters">Filtrer avec plusieurs critères combinés</h3>
+
+<p>Un <code>useState</code> par filtre, et <strong>un seul <code>.filter()</code></strong> qui combine toutes les conditions avec <code>&amp;&amp;</code>.</p>
+
+<pre><code>const [search, setSearch] = useState("")
+const [erp, setErp] = useState("")
+const [hasRole, setHasRole] = useState(false)
+
+const filtered = widgets.filter((el) => {
+    const matchSearch = el.name.toLowerCase().includes(search.toLowerCase())
+    const matchErp = erp === "" || el.erp === erp
+    const matchRole = !hasRole || el.role !== null
+
+    return matchSearch &amp;&amp; matchErp &amp;&amp; matchRole
+})</code></pre>
+
+<p><strong>Règle clé :</strong> chaque filtre doit retourner <code>true</code> quand il est "désactivé" (vide, non coché). C'est pour ça qu'on écrit <code>erp === "" || el.erp === erp</code> : si l'utilisateur n'a rien choisi, on laisse tout passer.</p>
+
+<p><strong>Dropdown avec valeurs uniques</strong> (pour éviter les doublons quand plusieurs items partagent la même valeur) :</p>
+
+<pre><code>const dashboards = [...new Set(widgets.map((el) => el.dashboard))]
+
+&lt;select value={dashboard} onChange={(e) => setDashboard(e.target.value)}&gt;
+    &lt;option value=""&gt;Tous les dashboards&lt;/option&gt;
+    {dashboards.map((d) => (
+        &lt;option key={d} value={d}&gt;{d}&lt;/option&gt;
+    ))}
+&lt;/select&gt;</code></pre>
+
+<p><strong>Explication du <code>new Set</code> :</strong></p>
+<ul>
+    <li><code>widgets.map((el) => el.dashboard)</code> → tableau de tous les noms (avec doublons).</li>
+    <li><code>new Set(...)</code> → un Set ne garde que les valeurs uniques.</li>
+    <li><code>[...]</code> → on reconvertit en tableau pour pouvoir le <code>.map()</code>.</li>
+</ul>
+
+<p><strong>Quand passer à <code>useMemo</code> ?</strong> Pas avant que ça rame réellement. Sur 10-100 items <code>useMemo</code> est inutile (et a un coût). À partir de plusieurs milliers d'items qui se filtrent à chaque frappe, là oui :</p>
+
+<pre><code>const filtered = useMemo(() => {
+    return widgets.filter((el) => /* ... */)
+}, [widgets, search, erp, hasRole])</code></pre>
+
+<h3 id="multi-conditions">Gérer plusieurs conditions et returns</h3>
+
+<p>Quand tu as plusieurs cas à afficher (loading, erreur, vide, contenu...), il y a plusieurs patterns selon la complexité. Du plus simple au plus structuré :</p>
+
+<h4>1. Peu de cas (2-3) : early returns</h4>
+
+<p>Le plus lisible pour les états async. Ça se lit de haut en bas comme une checklist.</p>
+
+<pre><code>function WidgetList() {
+    if (isLoading) return &lt;p&gt;Chargement...&lt;/p&gt;
+    if (error) return &lt;p&gt;Erreur : {error.message}&lt;/p&gt;
+    if (widgets.length === 0) return &lt;p&gt;Aucun widget&lt;/p&gt;
+
+    return (
+        &lt;div&gt;
+            {widgets.map((el) => &lt;div key={el.id}&gt;{el.name}&lt;/div&gt;)}
+        &lt;/div&gt;
+    )
+}</code></pre>
+
+<h4>2. Plein de cas dans le JSX : extraire en sous-composants</h4>
+
+<p><strong>Règle d'or de React :</strong> dès que ton JSX dépasse ~50 lignes avec des ternaires imbriqués, tu découpes en sous-composants.</p>
+
+<p>❌ À éviter :</p>
+
+<pre><code>return (
+    &lt;div&gt;
+        {isLoading ? &lt;Spinner /&gt; : (
+            error ? &lt;ErrorMsg /&gt; : (
+                widgets.length === 0 ? &lt;Empty /&gt; : (
+                    &lt;div&gt;{widgets.map(...)}&lt;/div&gt;
+                )
+            )
+        )}
+    &lt;/div&gt;
+)</code></pre>
+
+<p>✅ À faire :</p>
+
+<pre><code>function WidgetContent({ isLoading, error, widgets }) {
+    if (isLoading) return &lt;Spinner /&gt;
+    if (error) return &lt;ErrorMsg error={error} /&gt;
+    if (widgets.length === 0) return &lt;Empty /&gt;
+    return &lt;WidgetGrid widgets={widgets} /&gt;
+}
+
+function WidgetList() {
+    return (
+        &lt;div&gt;
+            &lt;Header /&gt;
+            &lt;Filters /&gt;
+            &lt;WidgetContent isLoading={isLoading} error={error} widgets={widgets} /&gt;
+        &lt;/div&gt;
+    )
+}</code></pre>
+
+<h4>3. Conditions logiques : variables intermédiaires</h4>
+
+<p>Pour garder un seul return propre, sors la logique en variables nommées <strong>au-dessus</strong> du return :</p>
+
+<pre><code>function Profile({ user }) {
+    const greeting = user.isAdmin ? "Bonjour Admin" : `Salut ${user.name}`
+    const badge = user.isPremium &amp;&amp; &lt;span className="premium"&gt;★&lt;/span&gt;
+    const message = user.messages.length &gt; 0
+        ? `${user.messages.length} nouveau(x) message(s)`
+        : "Aucun message"
+
+    return (
+        &lt;div&gt;
+            &lt;h1&gt;{greeting} {badge}&lt;/h1&gt;
+            &lt;p&gt;{message}&lt;/p&gt;
+        &lt;/div&gt;
+    )
+}</code></pre>
+
+<h4>4. Switch sur un type/status : objet de mapping ou switch</h4>
+
+<p>Quand tu as 5+ variantes basées sur un <code>type</code> ou un <code>status</code> :</p>
+
+<pre><code>// Pattern objet (très utilisé)
+const STATUS_VIEWS = {
+    draft: &lt;DraftBadge /&gt;,
+    published: &lt;PublishedBadge /&gt;,
+    archived: &lt;ArchivedBadge /&gt;,
+    pending: &lt;PendingBadge /&gt;,
+}
+
+return (
+    &lt;div&gt;
+        &lt;h1&gt;{widget.name}&lt;/h1&gt;
+        {STATUS_VIEWS[widget.status]}
+    &lt;/div&gt;
+)</code></pre>
+
+<p>Ou avec un sous-composant qui fait le switch :</p>
+
+<pre><code>function StatusBadge({ status }) {
+    switch (status) {
+        case "draft":     return &lt;span className="gray"&gt;Brouillon&lt;/span&gt;
+        case "published": return &lt;span className="green"&gt;Publié&lt;/span&gt;
+        case "archived":  return &lt;span className="red"&gt;Archivé&lt;/span&gt;
+        default:          return null
+    }
+}</code></pre>
+
+<h4>Ce qu'il faut éviter</h4>
+
+<ul>
+    <li><strong>Ternaires imbriqués sur 3+ niveaux</strong> — illisible, source de bugs.</li>
+    <li><strong>Mettre <code>if</code>/<code>return</code> dans le JSX</strong> — pas possible techniquement (que des expressions), et signal qu'il faut extraire.</li>
+    <li><strong>Un composant de 300 lignes avec 15 conditions</strong> — découpe en sous-composants.</li>
+</ul>
+
+<h4>Le réflexe à prendre</h4>
+
+<p>Quand ton return devient touffu, demande-toi : <em>"est-ce que je peux donner un nom à ce bout de JSX ?"</em></p>
+<ul>
+    <li>Si <strong>oui</strong> → sous-composant.</li>
+    <li>Si <strong>non</strong> → variable intermédiaire.</li>
+</ul>
+
+<p>Un composant de plus de ~100 lignes = il y a (presque) toujours un sous-composant à extraire. C'est aussi un critère de review d'équipe : si quelqu'un doit scroller pour comprendre ton composant, il est trop gros.</p>
+
+<h3 id="pagination-client">Pagination côté client (avec filtre et taille variable)</h3>
+
+<p>Pattern courant : tu reçois <strong>toute la liste</strong> d'une API d'un coup, et tu paginates côté front. Pratique quand la liste est raisonnable (&lt; 1000 items) et qu'on veut filtrer/trier sans rappeler le serveur.</p>
+
+<p>L'exemple combine plein de concepts qu'on a vus : <code>useFetch</code> (custom hook), <code>useEffect</code>, <code>slice</code>, <code>filter</code>, <code>map</code>, états multiples, lifting state up.</p>
+
+<h4>Exemple complet</h4>
+
+<pre><code>const Home = () =&gt; {
+    const { data, loading, error } = useFetch&lt;Country[]&gt;(
+        "https://restcountries.com/v3.1/all?fields=name,capital,currencies"
+    )
+
+    const dataLength = Array.isArray(data) ? data.length : 0
+
+    const [search, setSearch] = useState("")
+    const [previous, setPrev] = useState(0)
+    const [choice, setChoice] = useState(10)  // taille de page
+    const [next, setNext] = useState(choice)
+
+    // Quand la taille de page change OU quand les données arrivent,
+    // on remet la pagination à zéro
+    useEffect(() =&gt; {
+        setPrev(0)
+        setNext(choice)
+    }, [choice, dataLength])
+
+    // 1) On découpe la "fenêtre" courante
+    const splicedData = data ? data.slice(previous, next) : []
+
+    // 2) On filtre dans cette fenêtre
+    const filtered = splicedData.filter((el) =&gt;
+        el.name.common.toLowerCase().startsWith(search.toLowerCase())
+    )
+
+    const buttonNext = () =&gt; {
+        setNext((prev) =&gt; prev &lt; dataLength ? prev + choice : dataLength)
+        setPrev((prev) =&gt;
+            prev &lt; dataLength - choice ? prev + choice : dataLength - choice
+        )
+    }
+
+    const buttonPrev = () =&gt; {
+        setPrev((prev) =&gt; Math.max(prev - choice, 0))
+        setNext((prev) =&gt; Math.max(prev - choice, choice))
+    }
+
+    if (loading) return &lt;p&gt;Chargement...&lt;/p&gt;
+    if (error) return &lt;p&gt;{error}&lt;/p&gt;
+
+    return (
+        &lt;div&gt;
+            &lt;button onClick={buttonPrev}&gt;Prev&lt;/button&gt;
+            &lt;button onClick={buttonNext}&gt;Next&lt;/button&gt;
+
+            &lt;select onChange={(e) =&gt; setChoice(parseInt(e.target.value))}&gt;
+                &lt;option&gt;10&lt;/option&gt;
+                &lt;option&gt;5&lt;/option&gt;
+                &lt;option&gt;15&lt;/option&gt;
+                &lt;option&gt;20&lt;/option&gt;
+            &lt;/select&gt;
+
+            &lt;input
+                type="text"
+                value={search}
+                onChange={(e) =&gt; setSearch(e.target.value)}
+            /&gt;
+
+            {filtered.map((country) =&gt; (
+                &lt;p key={country.name.common}&gt;{country.name.common}&lt;/p&gt;
+            ))}
+        &lt;/div&gt;
+    )
+}</code></pre>
+
+<h4>Concepts importants à comprendre</h4>
+
+<p><strong>1. <code>slice(start, end)</code> pour la fenêtre de pagination</strong></p>
+
+<p><code>array.slice(0, 10)</code> retourne les 10 premiers éléments. <code>slice(10, 20)</code> les 10 suivants. C'est <strong>non destructif</strong> (ne modifie pas le tableau original), parfait avec React.</p>
+
+<p><strong>2. Le <code>useEffect</code> qui réagit à la taille de page</strong></p>
+
+<pre><code>useEffect(() =&gt; {
+    setPrev(0)
+    setNext(choice)
+}, [choice, dataLength])</code></pre>
+
+<p>Quand l'utilisateur change la taille de page (5 → 20), il faut remettre la pagination à zéro. Pareil quand <code>dataLength</code> change (les données viennent juste d'arriver). Le tableau de dépendances <code>[choice, dataLength]</code> déclenche l'effet à ces moments-là.</p>
+
+<p><strong>3. Le callback dans <code>setState</code> pour dépendre de l'ancienne valeur</strong></p>
+
+<pre><code>setNext((prev) =&gt; prev &lt; dataLength ? prev + choice : dataLength)</code></pre>
+
+<p>Quand le nouveau state <strong>dépend de l'ancien</strong>, utilise la forme callback. Ça garantit que tu travailles sur la dernière valeur, pas une valeur potentiellement périmée (closure stale).</p>
+
+<p><strong>4. <code>Math.max</code> pour éviter de descendre sous zéro</strong></p>
+
+<pre><code>setPrev((prev) =&gt; Math.max(prev - choice, 0))</code></pre>
+
+<p>Élégant : pas besoin de <code>if</code>, on plafonne directement avec <code>Math.max</code>. Le réflexe inverse pour plafonner par le haut : <code>Math.min(val, max)</code>.</p>
+
+<h4>⚠️ Piège à éviter dans cet exemple</h4>
+
+<p>Le filtre est appliqué <strong>après</strong> le <code>slice</code>. Donc si tu cherches "France" mais qu'elle n'est pas dans la page courante, tu ne la trouveras pas. C'est rarement le comportement voulu.</p>
+
+<pre><code>// ❌ Filtre uniquement dans la page courante
+const splicedData = data.slice(previous, next)
+const filtered = splicedData.filter(...)
+
+// ✅ Filtre d'abord, paginate ensuite
+const filtered = data.filter(...)
+const visible = filtered.slice(previous, next)</code></pre>
+
+<p>L'ordre <strong>filter → slice</strong> est presque toujours ce que tu veux : tu cherches dans tout le dataset, puis tu pagine sur le résultat filtré.</p>
+
+<h4>Améliorations possibles</h4>
+
+<p><strong>Calculer <code>next</code> à partir de <code>previous</code></strong> (au lieu de deux states couplés) :</p>
+
+<pre><code>const [page, setPage] = useState(0)  // un seul state : la page courante
+
+const start = page * choice
+const end = start + choice
+const visible = filtered.slice(start, end)
+
+const nbPages = Math.ceil(filtered.length / choice)
+
+const buttonPrev = () =&gt; setPage((p) =&gt; Math.max(p - 1, 0))
+const buttonNext = () =&gt; setPage((p) =&gt; Math.min(p + 1, nbPages - 1))</code></pre>
+
+<p>Bien plus simple à raisonner : tu manipules une seule variable (le numéro de page), tu en déduis <code>start</code> et <code>end</code>. <strong>Règle générale en React : moins de states, plus de valeurs dérivées.</strong></p>
+
+<p><strong>Debounce sur la recherche</strong> : à chaque frappe, le filtre re-tourne. Sur 250 pays c'est instantané, mais sur 10 000 items ça rame. Solution : un <code>useDebounce</code> (voir section custom hooks).</p>
+
+<p><strong>Désactiver les boutons aux extrémités</strong> :</p>
+
+<pre><code>&lt;button onClick={buttonPrev} disabled={previous === 0}&gt;Prev&lt;/button&gt;
+&lt;button onClick={buttonNext} disabled={next &gt;= dataLength}&gt;Next&lt;/button&gt;</code></pre>
+
+<p>Meilleure UX, l'utilisateur voit qu'il est au début/à la fin.</p>
+
+<h4>Quand utiliser ce pattern (et quand ne pas)</h4>
+
+<ul>
+    <li><strong>Pagination côté client</strong> (ce qu'on fait ici) → idéal si la liste fait &lt; 1000 items. Tu charges tout, tu filtres/paginates en JS. Simple et rapide.</li>
+    <li><strong>Pagination côté serveur</strong> → obligatoire au-delà. Tu passes <code>page</code> et <code>limit</code> à l'API, qui ne renvoie que la page demandée. Beaucoup plus complexe à gérer (cache, états intermédiaires...).</li>
+</ul>
+
+<p>En pro, dès que tu fais de la pagination serveur, on passe à <strong>TanStack Query</strong> avec <code>useInfiniteQuery</code> ou des hooks dédiés. La gestion à la main devient vite ingérable.</p>
+
+<h3 id="pagination-refacto">Refacto : la même pagination, simplifiée</h3>
+
+<p>Le pattern précédent fonctionne, mais il a un défaut courant : <strong>trop de states couplés</strong>. On a <code>previous</code> et <code>next</code> qui doivent rester synchronisés, plus un <code>useEffect</code> pour les remettre à zéro. À chaque action, on doit mettre à jour les deux en parallèle — c'est une source de bugs classique.</p>
+
+<p>La règle générale en React : <strong>moins de states, plus de valeurs dérivées</strong>. Avant d'ajouter un <code>useState</code>, demande-toi si la valeur ne peut pas être <strong>calculée</strong> depuis un autre state.</p>
+
+<h4>Version refactorisée</h4>
+
+<pre><code>const Home = () =&gt; {
+    const { data, loading, error } = useFetch&lt;Country[]&gt;(
+        "https://restcountries.com/v3.1/all?fields=name,capital,currencies"
+    )
+
+    const [search, setSearch] = useState("")
+    const [pageSize, setPageSize] = useState(10)
+    const [page, setPage] = useState(0)
+
+    // Valeurs DÉRIVÉES — pas besoin de useState pour ça
+    const filtered = (data ?? []).filter((el) =&gt;
+        el.name.common.toLowerCase().startsWith(search.toLowerCase())
+    )
+
+    const totalPages = Math.ceil(filtered.length / pageSize)
+    const start = page * pageSize
+    const end = start + pageSize
+    const visible = filtered.slice(start, end)
+
+    // Quand la recherche ou la taille de page change,
+    // on revient à la première page
+    useEffect(() =&gt; {
+        setPage(0)
+    }, [search, pageSize])
+
+    const prev = () =&gt; setPage((p) =&gt; Math.max(p - 1, 0))
+    const next = () =&gt; setPage((p) =&gt; Math.min(p + 1, totalPages - 1))
+
+    if (loading) return &lt;p&gt;Chargement...&lt;/p&gt;
+    if (error) return &lt;p&gt;{error}&lt;/p&gt;
+
+    return (
+        &lt;div&gt;
+            &lt;input
+                type="text"
+                placeholder="Rechercher..."
+                value={search}
+                onChange={(e) =&gt; setSearch(e.target.value)}
+            /&gt;
+
+            &lt;select
+                value={pageSize}
+                onChange={(e) =&gt; setPageSize(parseInt(e.target.value))}
+            &gt;
+                &lt;option value={5}&gt;5&lt;/option&gt;
+                &lt;option value={10}&gt;10&lt;/option&gt;
+                &lt;option value={15}&gt;15&lt;/option&gt;
+                &lt;option value={20}&gt;20&lt;/option&gt;
+            &lt;/select&gt;
+
+            &lt;button onClick={prev} disabled={page === 0}&gt;
+                Précédent
+            &lt;/button&gt;
+            &lt;span&gt;Page {page + 1} / {totalPages || 1}&lt;/span&gt;
+            &lt;button onClick={next} disabled={page &gt;= totalPages - 1}&gt;
+                Suivant
+            &lt;/button&gt;
+
+            {visible.map((country) =&gt; (
+                &lt;p key={country.name.common}&gt;{country.name.common}&lt;/p&gt;
+            ))}
+
+            {visible.length === 0 &amp;&amp; &lt;p&gt;Aucun résultat&lt;/p&gt;}
+        &lt;/div&gt;
+    )
+}</code></pre>
+
+<h4>Ce qui change concrètement</h4>
+
+<p><strong>1. Un seul state pour la pagination : <code>page</code></strong></p>
+
+<p>Avant on avait <code>previous</code> ET <code>next</code> à synchroniser. Maintenant on a juste un numéro de page, et on calcule <code>start</code>/<code>end</code> à la volée. Impossible d'avoir un état incohérent.</p>
+
+<p><strong>2. Filtre AVANT slice (le bug du pattern précédent)</strong></p>
+
+<pre><code>const filtered = (data ?? []).filter(...)        // filtre dans TOUT le dataset
+const visible = filtered.slice(start, end)        // puis paginate</code></pre>
+
+<p>Si l'utilisateur tape "France" et qu'elle est à la position 50, on la trouve. Dans la version précédente, elle restait invisible si elle n'était pas dans la page courante.</p>
+
+<p><strong>3. <code>totalPages</code> calculé, pas stocké</strong></p>
+
+<pre><code>const totalPages = Math.ceil(filtered.length / pageSize)</code></pre>
+
+<p>Si on stockait <code>totalPages</code> dans un <code>useState</code>, il faudrait penser à le mettre à jour à chaque changement de <code>filtered</code> ou <code>pageSize</code>. En le calculant, c'est <strong>toujours à jour</strong>, automatiquement.</p>
+
+<p><strong>4. Boutons désactivés aux extrémités</strong></p>
+
+<pre><code>&lt;button onClick={prev} disabled={page === 0}&gt;Précédent&lt;/button&gt;
+&lt;button onClick={next} disabled={page &gt;= totalPages - 1}&gt;Suivant&lt;/button&gt;</code></pre>
+
+<p>UX bien meilleure : l'utilisateur voit qu'il est au début ou à la fin.</p>
+
+<p><strong>5. <code>data ?? []</code> au lieu de <code>data ? data.slice(...) : []</code></strong></p>
+
+<p>L'opérateur <code>??</code> (nullish coalescing) retourne la valeur de droite si celle de gauche est <code>null</code> ou <code>undefined</code>. Plus court et plus lisible que le ternaire.</p>
+
+<p><strong>6. Le <code>useEffect</code> ne réinitialise plus que <code>page</code></strong></p>
+
+<p>Quand la recherche change, on remet à la page 0 (sinon on pourrait être page 5 d'une recherche qui ne donne que 2 résultats). Une seule responsabilité, un seul state à toucher.</p>
+
+<h4>Le réflexe à prendre : "state ou valeur dérivée ?"</h4>
+
+<p>À chaque fois que tu écris <code>useState</code>, demande-toi : <strong>cette valeur peut-elle être calculée à partir d'autres états ?</strong></p>
+
+<ul>
+    <li><strong>Oui</strong> → calcule-la à chaque render, pas de <code>useState</code>.</li>
+    <li><strong>Non, elle vient d'une interaction utilisateur indépendante</strong> → <code>useState</code> légitime.</li>
+</ul>
+
+<p>Exemples typiques de <strong>fausses</strong> raisons d'utiliser <code>useState</code> :</p>
+
+<ul>
+    <li><code>totalPages</code> dérivé de <code>data.length</code> et <code>pageSize</code> → calcule.</li>
+    <li><code>filteredItems</code> dérivé d'<code>items</code> et <code>search</code> → calcule.</li>
+    <li><code>isValid</code> dérivé des champs de formulaire → calcule.</li>
+    <li><code>fullName</code> dérivé de <code>firstName</code> + <code>lastName</code> → calcule.</li>
+</ul>
+
+<p>Règle de Dan Abramov : <em>"if you can compute it, you should."</em></p>
+
+<h4>Et si le calcul est lourd ?</h4>
+
+<p>Si la valeur dérivée nécessite un calcul coûteux (filtrage sur 100 000 items, tri complexe...), on l'enveloppe dans <code>useMemo</code> pour qu'il ne se refasse pas à chaque render :</p>
+
+<pre><code>const filtered = useMemo(
+    () =&gt; (data ?? []).filter((el) =&gt;
+        el.name.common.toLowerCase().startsWith(search.toLowerCase())
+    ),
+    [data, search]
+)</code></pre>
+
+<p>Mais <strong>ne le fais pas par défaut</strong> : <code>useMemo</code> a lui-même un coût. À utiliser uniquement quand tu mesures un vrai ralentissement.</p>
+
+<h3 id="fetch-states">Pattern complet : fetch avec 4 états (loading / error / no data / ok)</h3>
+
+<p>Quand tu fetch des données, tu as systématiquement <strong>4 états possibles</strong> à gérer dans l'UI. Pattern à connaître par cœur, tu le verras dans toutes les apps React.</p>
+
+<p><strong>Les 4 états :</strong></p>
+<ul>
+    <li><code>isLoading</code> → la requête est en cours.</li>
+    <li><code>error</code> → la requête a échoué (network, 4xx, 5xx...).</li>
+    <li><code>!data</code> → pas d'erreur mais pas de données (tableau vide, null...).</li>
+    <li><strong>OK</strong> → on a la data, on l'affiche.</li>
+</ul>
+
+<p>Chaque état correspond à un sous-composant dédié, et le parent fait juste l'aiguillage avec des early returns.</p>
+
+<pre><code>import { useEffect, useState } from "react"
+
+const ErrorView = () => (
+    &lt;div&gt;&lt;h1&gt;Error Component&lt;/h1&gt;&lt;/div&gt;
+)
+
+const DataView = () => (
+    &lt;div&gt;&lt;h1&gt;Data is OK component&lt;/h1&gt;&lt;/div&gt;
+)
+
+const EmptyView = () => (
+    &lt;div&gt;&lt;h1&gt;Pas de data mais pas d'erreur&lt;/h1&gt;&lt;/div&gt;
+)
+
+const LoadingView = () => (
+    &lt;div&gt;&lt;h1&gt;Is loading ...&lt;/h1&gt;&lt;/div&gt;
+)
+
+const MultipleComp = () => {
+    const [data, setData] = useState(null)
+    const [isLoading, setLoading] = useState(false)
+    const [error, setError] = useState&lt;string | null&gt;(null)
+    const url = 'https://jsonplaceholder.typicode.com/users'
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                setLoading(true)
+                const res = await fetch(url)
+                if (!res.ok) throw new Error("Erreur")
+                const json = await res.json()
+                setData(json)
+            } catch {
+                setError("Erreur de chargement")
+            } finally {
+                setLoading(false)
+            }
+        }
+        fetchData()
+    }, [url])
+
+    // L'ORDRE des early returns est crucial
+    if (isLoading) return &lt;LoadingView /&gt;
+    if (error) return &lt;ErrorView /&gt;
+    if (!data) return &lt;EmptyView /&gt;
+    return &lt;DataView /&gt;
+}
+
+export default MultipleComp</code></pre>
+
+<h4>Points importants à retenir</h4>
+
+<p><strong>1. Le composant commence par une majuscule</strong> (<code>MultipleComp</code>, pas <code>multipleComp</code>). Sinon JSX le traite comme une balise HTML inconnue.</p>
+
+<p><strong>2. L'ordre des early returns compte :</strong></p>
+<ul>
+    <li><code>isLoading</code> en premier — sinon pendant le chargement, <code>data</code> est <code>null</code> donc tu afficherais "Pas de data" qui clignoterait.</li>
+    <li><code>error</code> ensuite — si la requête a échoué, on montre l'erreur peu importe l'état de <code>data</code>.</li>
+    <li><code>!data</code> ensuite — à ce stade plus de loading, plus d'erreur, donc si <code>data</code> est vide c'est légitime.</li>
+    <li>Le cas nominal en dernier (le <code>return</code> final).</li>
+</ul>
+
+<p><strong>3. Ne shadow pas tes states</strong> :</p>
+
+<pre><code>// ❌ Mauvais : variable locale `data` qui shadow le state `data`
+const data = await res.json()
+setData(data)
+
+// ✅ Bon : nom différent pour la variable locale
+const json = await res.json()
+setData(json)</code></pre>
+
+<p><strong>4. Le <code>finally</code></strong> garantit que <code>setLoading(false)</code> est appelé dans tous les cas (succès comme erreur). Sans ça, en cas d'erreur le spinner tournerait à l'infini.</p>
+
+<p><strong>5. <code>error</code> doit être typé correctement</strong> : <code>useState&lt;string | null&gt;(null)</code>, pas <code>useState(false)</code>. Sinon tu fais un <code>setError("...")</code> sur un state typé <code>boolean</code>.</p>
+
+<h4>Astuce de naming</h4>
+
+<p>Évite <code>First</code>, <code>Second</code>, <code>Third</code>, <code>Fourth</code> en vrai projet. Préfère des noms qui décrivent la <strong>responsabilité</strong> : <code>ErrorView</code>, <code>DataView</code>, <code>EmptyView</code>, <code>LoadingView</code>. Quand tu reviens sur ton code 3 mois plus tard, tu n'as plus à te souvenir lequel est lequel.</p>
+
+<h4>En entreprise</h4>
+
+<p>Ce pattern est <strong>tellement courant</strong> que les libs le donnent gratuitement. Avec <strong>TanStack Query</strong> (le standard) :</p>
+
+<pre><code>const { data, isLoading, error } = useQuery({
+    queryKey: ['users'],
+    queryFn: () => fetch(url).then(res => res.json())
+})
+
+if (isLoading) return &lt;LoadingView /&gt;
+if (error) return &lt;ErrorView /&gt;
+if (!data) return &lt;EmptyView /&gt;
+return &lt;DataView data={data} /&gt;</code></pre>
+
+<p>Plus de <code>useState</code>, plus de <code>useEffect</code>, plus de gestion manuelle. Et en bonus tu as : cache, refetch, retry automatique, invalidation. C'est ce que tu utiliseras en prod.</p>
+
+<h3 id="switch-status">Switch sur un status : exemple concret avec une couleur dynamique</h3>
+
+<p>Cas typique : tu as une liste d'items avec un <code>status</code>, et tu veux afficher chaque status avec une couleur différente. Plutôt que d'imbriquer 4 ternaires dans le JSX, tu sors la logique dans une <strong>fonction helper</strong> avec un <code>switch</code>.</p>
+
+<pre><code>function getStatusColor(status: string) {
+    switch (status) {
+        case "actif":      return "black"
+        case "inactif":    return "red"
+        case "en attente": return "green"
+        default:           return undefined
+    }
+}
+
+const StatusList = () => {
+    const objets = [
+        { id: 1, name: "Objet A", status: "actif" },
+        { id: 2, name: "Objet B", status: "inactif" },
+        { id: 3, name: "Objet C", status: "en attente" },
+    ]
+
+    return (
+        &lt;div&gt;
+            {objets.map((el) => (
+                &lt;div key={el.id}&gt;
+                    &lt;p&gt;{el.name}&lt;/p&gt;
+                    &lt;p style={{ color: getStatusColor(el.status) }}&gt;
+                        {el.status}
+                    &lt;/p&gt;
+                &lt;/div&gt;
+            ))}
+        &lt;/div&gt;
+    )
+}
+
+export default StatusList</code></pre>
+
+<h4>Pourquoi ce pattern est bien</h4>
+
+<ul>
+    <li><strong>JSX propre</strong> : pas de logique métier dans le rendu, juste un appel de fonction.</li>
+    <li><strong>Réutilisable</strong> : tu peux appeler <code>getStatusColor</code> n'importe où.</li>
+    <li><strong>Testable</strong> : c'est une fonction pure, facile à unit-tester sans monter le composant.</li>
+    <li><strong>Évolutif</strong> : ajouter un nouveau status = ajouter un <code>case</code>.</li>
+</ul>
+
+<h4>Variante : objet de mapping (souvent préféré)</h4>
+
+<p>Quand chaque cas renvoie une simple valeur (pas de logique), un objet est encore plus concis qu'un <code>switch</code> :</p>
+
+<pre><code>const STATUS_COLORS: Record&lt;string, string&gt; = {
+    "actif": "black",
+    "inactif": "red",
+    "en attente": "green",
+}
+
+// Usage
+&lt;p style={{ color: STATUS_COLORS[el.status] }}&gt;{el.status}&lt;/p&gt;</code></pre>
+
+<p><strong>Quand utiliser quoi ?</strong></p>
+<ul>
+    <li><strong>Objet de mapping</strong> → quand chaque cas est une valeur simple (couleur, label, icône...).</li>
+    <li><strong>Switch dans une fonction</strong> → quand tu as de la logique (plusieurs lignes, calculs, conditions imbriquées) ou que tu veux retourner du JSX.</li>
+</ul>
+
+<h4>Style de nommage : <code>getXxx</code></h4>
+
+<p>Petit détail important : les fonctions helpers commencent par <strong>une minuscule</strong> (<code>getStatusColor</code>), <strong>pas</strong> par une majuscule. Seuls les composants React commencent par une majuscule. Et le préfixe <code>get</code> est une convention qui indique clairement que la fonction <strong>retourne</strong> quelque chose sans effet de bord.</p>
+
+<h4>Erreur à éviter</h4>
+
+<p>Si tu nommes ton composant en minuscule (<code>switchStatus</code>), <strong>JSX ne le reconnaîtra pas comme un composant</strong> et tu auras des bugs étranges. La règle :</p>
+
+<ul>
+    <li><code>StatusList</code> → composant React (PascalCase).</li>
+    <li><code>getStatusColor</code> → fonction utilitaire (camelCase).</li>
+</ul>
+
+<h3 id="lifting-state">Lifting state up : faire communiquer les composants</h3>
+
+<p>Le concept le plus important pour structurer une appli React. <strong>Les données descendent (props), les events remontent (callbacks)</strong>. Un enfant ne peut pas modifier le state du parent — il appelle une fonction reçue en props.</p>
+
+<p>C'est l'équivalent React de <code>@Input()</code> + <code>@Output() EventEmitter</code> en Angular.</p>
+
+<h4>Le problème qui amène au lifting</h4>
+
+<p>Deux composants frères doivent partager une donnée. Solution : on remonte le state dans leur <strong>parent commun</strong>, qui le redistribue via les props.</p>
+
+<pre><code>const App = () => {
+    // Le state vit dans le parent (source de vérité)
+    const [search, setSearch] = useState("")
+
+    return (
+        &lt;div&gt;
+            &lt;SearchBar search={search} setSearch={setSearch} /&gt;
+            &lt;ResultList search={search} /&gt;
+        &lt;/div&gt;
+    )
+}</code></pre>
+
+<h4>Les deux variantes du pattern</h4>
+
+<p><strong>Variante 1 : passer le setter directement</strong> — l'enfant connaît le setter et choisit la valeur.</p>
+
+<pre><code>const Parent = () => {
+    const [color, setColor] = useState("")
+    return &lt;Child setColor={setColor} /&gt;
+}
+
+const Child = ({ setColor }) => (
+    &lt;button onClick={() => setColor("red")}&gt;Red&lt;/button&gt;
+)</code></pre>
+
+<p><strong>Variante 2 : passer une fonction métier préparée</strong> — l'enfant ne sait rien du state, il appelle juste un callback nommé. <strong>Préférée en entreprise</strong> car plus découplée.</p>
+
+<pre><code>const Parent = () => {
+    const [color, setColor] = useState("")
+
+    const handleColorChange = (newColor: string) => {
+        setColor(newColor)
+    }
+
+    return &lt;Child onColorChange={handleColorChange} /&gt;
+}
+
+const Child = ({ onColorChange }) => (
+    &lt;button onClick={() => onColorChange("red")}&gt;Red&lt;/button&gt;
+)</code></pre>
+
+<h4>Convention de nommage des props</h4>
+
+<ul>
+    <li>Prop préfixée <code>set*</code> → c'est un setter de useState (variante 1).</li>
+    <li>Prop préfixée <code>on*</code> → c'est un callback générique (variante 2). C'est la convention React standard (<code>onClick</code>, <code>onChange</code>, <code>onSubmit</code>...).</li>
+    <li>Fonction interne au composant qui gère un event → préfixe <code>handle*</code> (<code>handleClick</code>, <code>handleSubmit</code>).</li>
+</ul>
+
+<p>Mémo : <code>handle*</code> = ce que <strong>moi je fais</strong>. <code>on*</code> = ce que le <strong>parent veut savoir</strong>.</p>
+
+<h4>Piège classique : appeler la fonction au lieu de la passer</h4>
+
+<pre><code>// ❌ S'exécute au render → boucle infinie
+&lt;button onClick={setColor("red")}&gt;Red&lt;/button&gt;
+
+// ❌ Appelée au clic mais sans argument
+&lt;button onClick={setColor}&gt;Red&lt;/button&gt;
+
+// ✅ Définit une fonction qui appellera setColor("red") au clic
+&lt;button onClick={() => setColor("red")}&gt;Red&lt;/button&gt;</code></pre>
+
+<h4>La règle d'or pour décider où placer le state</h4>
+
+<p>Pose-toi : <em>"quels composants ont besoin de cette donnée ?"</em></p>
+<ul>
+    <li>Un seul → state local dans ce composant.</li>
+    <li>Plusieurs frères/cousins → state dans leur parent commun.</li>
+    <li>Plein de composants éparpillés → state global (Context, Zustand).</li>
+</ul>
+
+<p><strong>Place le state au niveau le plus bas possible</strong> qui couvre tous les composants qui en ont besoin.</p>
+
+<h4>Prop drilling</h4>
+
+<p>Quand le state est très haut et qu'il faut passer une prop à travers 5 niveaux qui ne s'en servent pas. Solutions par ordre de complexité :</p>
+<ol>
+    <li><strong>Composition avec children</strong> → souvent suffisant.</li>
+    <li><strong>useContext</strong> → données globales rares (thème, user, langue).</li>
+    <li><strong>Zustand / Redux</strong> → state global complexe.</li>
+</ol>
+
+<p>2-3 niveaux de prop drilling restent acceptables. Au-delà, on commence à réfléchir.</p>
+
+<hr>
+
+<h3 id="typing-props">Typer les props avec TypeScript</h3>
+
+<h4>Les deux syntaxes valides</h4>
+
+<pre><code>// Style 1 : type externe (recommandé en équipe, dès 2+ props)
+type Props = {
+    colors: string[]
+    onColorChange: (color: string) => void
+}
+
+const ColorButton = ({ colors, onColorChange }: Props) => {
+    return (...)
+}
+
+
+// Style 2 : type inline (ok pour 1 prop simple)
+const ColorButton = ({
+    colors,
+    onColorChange
+}: {
+    colors: string[]
+    onColorChange: (color: string) => void
+}) => {
+    return (...)
+}</code></pre>
+
+<h4>Erreur classique : position du type</h4>
+
+<pre><code>// ❌ : Props APRÈS les parenthèses = type de RETOUR de la fonction
+const ColorButton = ({ colors, setColor }) : Props => { ... }
+
+// ✅ : type DANS les parenthèses, après la destructuration
+const ColorButton = ({ colors, setColor }: Props) => { ... }</code></pre>
+
+<h4>Ne sur-type pas : laisse TS inférer</h4>
+
+<pre><code>// ❌ Inutile : TS sait déjà que `c` est string
+{colors.map((c: string) => ( ... ))}
+
+// ✅ TS infère automatiquement depuis `colors: string[]`
+{colors.map((c) => ( ... ))}</code></pre>
+
+<h4>Cohérence des noms entre type et destructuration</h4>
+
+<pre><code>// ❌ Mismatch : `colors` dans le type, `color` dans la destructuration
+type Props = { colors: string[] }
+const Comp = ({ color }: Props) => ...
+
+// ✅ Mêmes noms des deux côtés
+type Props = { colors: string[] }
+const Comp = ({ colors }: Props) => ...</code></pre>
+
+<hr>
+
+<h3 id="color-picker">Pattern complet : composant avec liste de boutons (ColorPicker)</h3>
+
+<p>Un mini-récap qui combine <code>useState</code>, lifting, <code>.map()</code>, props typées, callback inline et <code>key</code>.</p>
+
+<p><strong>Parent</strong> — détient le state et la logique :</p>
+
+<pre><code>import { useState } from "react"
+import ColorButton from "./ColorButton"
+
+const ColorDisplay = () => {
+    const [color, setColor] = useState("")
+    const colors = ["red", "blue", "brown", "green"]
+
+    const handleColorChange = (newColor: string) => {
+        setColor(newColor)
+    }
+
+    return (
+        &lt;div&gt;
+            &lt;div
+                style={{
+                    width: 200,
+                    height: 200,
+                    backgroundColor: color || "lightgray",
+                    border: "1px solid black",
+                }}
+            /&gt;
+            &lt;ColorButton colors={colors} onColorChange={handleColorChange} /&gt;
+        &lt;/div&gt;
+    )
+}
+
+export default ColorDisplay</code></pre>
+
+<p><strong>Enfant</strong> — purement présentation, ne sait rien du state :</p>
+
+<pre><code>type Props = {
+    colors: string[]
+    onColorChange: (color: string) => void
+}
+
+const ColorButton = ({ colors, onColorChange }: Props) => {
+    return (
+        &lt;div&gt;
+            {colors.map((c) => (
+                &lt;button key={c} onClick={() => onColorChange(c)}&gt;
+                    {c}
+                &lt;/button&gt;
+            ))}
+        &lt;/div&gt;
+    )
+}
+
+export default ColorButton</code></pre>
+
+<p><strong>Ce que cet exemple illustre :</strong></p>
+<ul>
+    <li>Le state vit dans le parent — l'enfant est "stupide" (présentation pure).</li>
+    <li>Les données descendent (<code>colors</code>), les events remontent (<code>onColorChange</code>).</li>
+    <li>Le <code>.map()</code> avec <code>key</code> unique pour générer des éléments dynamiques.</li>
+    <li>L'arrow function inline <code>() => onColorChange(c)</code> pour passer un argument au callback.</li>
+    <li>Le typage des props avec un <code>type Props</code> externe.</li>
+</ul>
+
+<hr />
+
+<h2>3. useEffect</h2>
+<h3 id="use-effect">useEffect</h3>
+
+<h4>Les 4 formes</h4>
+<pre><code>// 1. À chaque render (rare, attention)
+useEffect(() => {
+  console.log("chaque render")
+})
+
+// 2. Au montage uniquement (= ngOnInit)
+useEffect(() => {
+  fetchData()
+}, [])
+
+// 3. Quand une dépendance change (= ngOnChanges)
+useEffect(() => {
+  console.log("search a changé:", search)
+}, [search])
+
+// 4. Cleanup au démontage (= ngOnDestroy)
+useEffect(() => {
+  const id = setInterval(() => console.log("tick"), 1000)
+  return () => clearInterval(id) // cleanup
+}, [])</code></pre>
+
+<h4>Pattern fetch API</h4>
+<pre><code>useEffect(() => {
+  const fetchData = async () => {
+    try {
+      setLoading(true)
+      const res = await fetch(url)
+      if (!res.ok) throw new Error("Erreur")
+      const data = await res.json()
+      setData(data)
+    } catch {
+      setError("Erreur de chargement")
+    } finally {
+      setLoading(false)
+    }
+  }
+  fetchData()
+}, [url])</code></pre>
+
+<h4>Cleanup pattern (timers, listeners)</h4>
+<pre><code>// setInterval
+useEffect(() => {
+  const id = setInterval(() => { ... }, 1000)
+  return () => clearInterval(id)
+}, [])
+
+// addEventListener
+useEffect(() => {
+  const handler = () => { ... }
+  window.addEventListener("resize", handler)
+  return () => window.removeEventListener("resize", handler)
+}, [])</code></pre>
+
+<h4>⚠️ Règle : useEffect c'est pour synchroniser avec l'extérieur</h4>
+<pre><code>API, timers, event listeners, DOM → useEffect
+Calcul basé sur le state → simple const ou useMemo</code></pre>
+
+<hr />
+
+<h2>4. useRef</h2>
+<h3 id="use-ref">useRef</h3>
+
+<h4>Usage 1 — Accéder au DOM</h4>
+<pre><code>const inputRef = useRef&lt;HTMLInputElement&gt;(null)
+
+useEffect(() => {
+  inputRef.current?.focus()
+}, [])
+
+&lt;input ref={inputRef} /&gt;</code></pre>
+
+<p>Cas d'usage : focus, scroll, play/pause vidéo, mesurer taille.</p>
+
+<h4>Usage 2 — Valeur persistante sans re-render</h4>
+<pre><code>const timerRef = useRef&lt;number | null&gt;(null)
+
+const start = () => {
+  timerRef.current = setInterval(() => { ... }, 1000)
+}
+
+const stop = () => {
+  clearInterval(timerRef.current!)
+  timerRef.current = null
+}</code></pre>
+
+<h4>Quand utiliser quoi</h4>
+<pre><code>La valeur s'affiche à l'écran → useState (re-render)
+La valeur est technique/invisible → useRef (pas de re-render)</code></pre>
+
+<hr />
+
+<h2>5. useContext</h2>
+<h3 id="use-context">useContext</h3>
+
+<h4>Créer le context</h4>
+<pre><code>// context/AuthContext.tsx
+import { createContext } from "react"
+
+type AuthContextType = {
+  user: { name: string; email: string } | null
+  login: (name: string, email: string) => void
+  logout: () => void
+}
+
+export const AuthContext = createContext&lt;AuthContextType&gt;({
+  user: null,
+  login: () => {},
+  logout: () => {},
+})</code></pre>
+
+<h4>Créer le Provider</h4>
+<pre><code>// components/AuthProvider.tsx
+const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+  const [user, setUser] = useState&lt;User | null&gt;(null)
+
+  const login = (name: string, email: string) => setUser({ name, email })
+  const logout = () => setUser(null)
+
+  return (
+    &lt;AuthContext.Provider value={{ user, login, logout }}&gt;
+      {children}
+    &lt;/AuthContext.Provider&gt;
+  )
+}</code></pre>
+
+<h4>Utiliser dans un composant</h4>
+<pre><code>const { user, login, logout } = useContext(AuthContext)</code></pre>
+
+<h4>Wrapper l'app</h4>
+<pre><code>&lt;AuthProvider&gt;
+  &lt;App /&gt;
+&lt;/AuthProvider&gt;</code></pre>
+
+<hr />
+
+<h2>6. useMemo + useCallback</h2>
+<h3 id="use-memo-callback">useMemo / useCallback / React.memo</h3>
+
+<h4>useMemo — cache un résultat de calcul</h4>
+<pre><code>// Recalcule SEULEMENT quand search change
+const filtered = useMemo(() => {
+  return contacts.filter((c) =>
+    c.name.toLowerCase().includes(search.toLowerCase())
+  )
+}, [search])</code></pre>
+
+<h4>useCallback — cache une fonction</h4>
+<pre><code>// La fonction ne change pas entre les renders
+const handleDelete = useCallback((id: number) => {
+  setContacts((prev) => prev.filter((c) => c.id !== id))
+}, [])</code></pre>
+
+<h4>React.memo — cache un composant</h4>
+<pre><code>const ContactItem = React.memo(({ name, onDelete }: Props) => {
+  return &lt;div&gt;{name} &lt;button onClick={onDelete}&gt;X&lt;/button&gt;&lt;/div&gt;
+})</code></pre>
+
+<h4>⚠️ Quand les utiliser</h4>
+<pre><code>Par défaut → PAS de memo/callback
+Liste de 50+ items avec React.memo → useCallback sur les fonctions passées
+Calcul lourd (filtre, tri, 1000+) → useMemo
+Pas de problème de perf visible → tu n'optimises pas</code></pre>
+
+<hr />
+
+<h3 id="custom-hooks">Custom hooks</h3>
+
+<p>Un custom hook est juste une <strong>fonction JavaScript</strong> dont le nom commence par <code>use</code> et qui peut appeler d'autres hooks (<code>useState</code>, <code>useEffect</code>, etc.). Ça sert à <strong>extraire de la logique réutilisable</strong> hors d'un composant.</p>
+
+<p>C'est probablement le concept le plus puissant de React. Une fois que tu maîtrises ça, ton code devient drastiquement plus propre.</p>
+
+<h4>Les 2 règles à respecter</h4>
+
+<ol>
+    <li><strong>Le nom doit commencer par <code>use</code></strong> (<code>useFetch</code>, <code>useToggle</code>, <code>useLocalStorage</code>...). C'est ce qui permet à React et à ESLint de savoir que c'est un hook et d'appliquer les règles de hooks.</li>
+    <li><strong>Tu peux appeler d'autres hooks dedans</strong> (<code>useState</code>, <code>useEffect</code>...) — c'est tout l'intérêt. Une fonction qui ne fait que de la logique pure (pas de hooks) n'a pas besoin du préfixe <code>use</code>, c'est juste une fonction utilitaire.</li>
+</ol>
+
+<h4>Exemple 1 : useToggle (le plus simple)</h4>
+
+<p>Pour ouvrir/fermer une modale, afficher/cacher un menu, etc. — c'est un classique qu'on duplique partout.</p>
+
+<pre><code>// hooks/useToggle.ts
+import { useState } from "react"
+
+export const useToggle = (initial = false) =&gt; {
+    const [value, setValue] = useState(initial)
+    const toggle = () =&gt; setValue((prev) =&gt; !prev)
+    return [value, toggle] as const  // `as const` pour que TS infère un tuple
+}
+
+// Usage
+const Modal = () =&gt; {
+    const [isOpen, toggleOpen] = useToggle(false)
+
+    return (
+        &lt;&gt;
+            &lt;button onClick={toggleOpen}&gt;
+                {isOpen ? "Fermer" : "Ouvrir"}
+            &lt;/button&gt;
+            {isOpen &amp;&amp; &lt;div&gt;Contenu de la modale&lt;/div&gt;}
+        &lt;/&gt;
+    )
+}</code></pre>
+
+<h4>Exemple 2 : useFetch (le pattern roi)</h4>
+
+<p>Tu te souviens du composant avec les 4 états (<code>loading</code> / <code>error</code> / <code>data</code>) ? Cette logique se répète à chaque appel API. Au lieu de la dupliquer, on l'extrait dans un hook.</p>
+
+<pre><code>// hooks/useFetch.ts
+import { useEffect, useState } from "react"
+
+export const useFetch = &lt;T,&gt;(url: string) =&gt; {
+    const [data, setData] = useState&lt;T | null&gt;(null)
+    const [isLoading, setLoading] = useState(false)
+    const [error, setError] = useState&lt;string | null&gt;(null)
+
+    useEffect(() =&gt; {
+        const fetchData = async () =&gt; {
+            try {
+                setLoading(true)
+                const res = await fetch(url)
+                if (!res.ok) throw new Error("Erreur")
+                const json = await res.json()
+                setData(json)
+            } catch {
+                setError("Erreur de chargement")
+            } finally {
+                setLoading(false)
+            }
+        }
+        fetchData()
+    }, [url])
+
+    return { data, isLoading, error }
+}
+
+// Usage : tout le boilerplate disparaît
+const UserList = () =&gt; {
+    const { data, isLoading, error } = useFetch&lt;User[]&gt;(
+        "https://jsonplaceholder.typicode.com/users"
+    )
+
+    if (isLoading) return &lt;p&gt;Chargement...&lt;/p&gt;
+    if (error) return &lt;p&gt;{error}&lt;/p&gt;
+    if (!data) return &lt;p&gt;Pas de data&lt;/p&gt;
+
+    return (
+        &lt;ul&gt;
+            {data.map((u) =&gt; &lt;li key={u.id}&gt;{u.name}&lt;/li&gt;)}
+        &lt;/ul&gt;
+    )
+}</code></pre>
+
+<p><strong>Le gain :</strong> ce hook s'utilise pour <em>n'importe quelle</em> API, sur <em>n'importe quel</em> composant. Plus de duplication.</p>
+
+<h4>Exemple 3 : useLocalStorage</h4>
+
+<p>Synchroniser un state React avec le <code>localStorage</code> du navigateur. Hyper pratique pour persister un thème, une langue, des filtres...</p>
+
+<pre><code>// hooks/useLocalStorage.ts
+import { useState, useEffect } from "react"
+
+export const useLocalStorage = &lt;T,&gt;(key: string, initial: T) =&gt; {
+    const [value, setValue] = useState&lt;T&gt;(() =&gt; {
+        const stored = localStorage.getItem(key)
+        return stored ? JSON.parse(stored) : initial
+    })
+
+    useEffect(() =&gt; {
+        localStorage.setItem(key, JSON.stringify(value))
+    }, [key, value])
+
+    return [value, setValue] as const
+}
+
+// Usage : ça se manipule comme un useState classique
+const ThemeToggle = () =&gt; {
+    const [theme, setTheme] = useLocalStorage("theme", "light")
+
+    return (
+        &lt;button onClick={() =&gt; setTheme(theme === "light" ? "dark" : "light")}&gt;
+            Thème actuel : {theme}
+        &lt;/button&gt;
+    )
+}</code></pre>
+
+<h4>Comment savoir s'il faut extraire en custom hook ?</h4>
+
+<p>Le déclencheur le plus fiable : <strong>la duplication</strong>. Si tu vois la même séquence de <code>useState</code> + <code>useEffect</code> dans 2 composants, c'est le signal pour extraire.</p>
+
+<p>Autres signes :</p>
+<ul>
+    <li>Un composant avec 5+ <code>useState</code> qui sont tous liés à la même feature.</li>
+    <li>Une logique async qu'on va probablement réutiliser ailleurs.</li>
+    <li>Une interaction avec une API externe (localStorage, geolocation, IndexedDB...).</li>
+    <li>Un composant qui devient illisible à cause de la logique de state.</li>
+</ul>
+
+<h4>Convention de structure de fichier</h4>
+
+<p>En entreprise, on regroupe les custom hooks dans un dossier dédié, avec un fichier par hook :</p>
+
+<pre><code>src/
+├── hooks/
+│   ├── useFetch.ts
+│   ├── useToggle.ts
+│   ├── useLocalStorage.ts
+│   ├── useDebounce.ts
+│   └── index.ts          (re-export pour imports propres)
+├── components/
+└── ...</code></pre>
+
+<p>Avec un <code>index.ts</code> qui re-export tout :</p>
+
+<pre><code>// hooks/index.ts
+export { useFetch } from "./useFetch"
+export { useToggle } from "./useToggle"
+export { useLocalStorage } from "./useLocalStorage"
+
+// Permet ce genre d'import propre
+import { useFetch, useToggle } from "@/hooks"</code></pre>
+
+<h4>Hooks utilitaires les plus courants en entreprise</h4>
+
+<p>Quelques hooks que tu croiseras à coup sûr ou que tu écriras toi-même :</p>
+
+<ul>
+    <li><code>useDebounce</code> — retarder une valeur (parfait pour une search bar : on n'appelle l'API qu'après 300ms d'inactivité de l'utilisateur).</li>
+    <li><code>useLocalStorage</code> / <code>useSessionStorage</code> — persistance.</li>
+    <li><code>useFetch</code> — wrapper d'appel API (sauf si vous utilisez TanStack Query).</li>
+    <li><code>useToggle</code> — pour les booléens.</li>
+    <li><code>useMediaQuery</code> — réagir aux breakpoints CSS depuis JS.</li>
+    <li><code>useClickOutside</code> — fermer un menu/dropdown quand on clique en dehors.</li>
+    <li><code>usePrevious</code> — récupérer la valeur précédente d'un state.</li>
+</ul>
+
+<p><strong>Astuce :</strong> avant d'écrire un custom hook, regarde <a href="https://usehooks-ts.com/">usehooks-ts.com</a> — beaucoup sont déjà bien implémentés. Tu peux soit installer la lib, soit copier l'implémentation pour la comprendre et l'adapter.</p>
+
+<h4>Erreur classique : oublier le préfixe <code>use</code></h4>
+
+<pre><code>// ❌ Mauvais : pas de préfixe `use`, ESLint ne reconnaît pas comme hook
+const fetchData = (url: string) =&gt; {
+    const [data, setData] = useState(null)  // ⚠️ erreur de lint
+    // ...
+}
+
+// ✅ Bon : préfixe `use` → React et ESLint l'identifient comme hook
+const useFetch = (url: string) =&gt; {
+    const [data, setData] = useState(null)
+    // ...
+}</code></pre>
+
+<p>Sans le préfixe <code>use</code>, le linter <code>eslint-plugin-react-hooks</code> ne peut pas vérifier que les règles des hooks sont respectées (pas de hooks dans des conditions, pas de hooks dans des boucles, etc.). C'est un vrai problème, pas juste une convention.</p>
+
+<h2>8. React Router</h2>
+<h3 id="router">React Router</h3>
+
+<h4>Setup</h4>
+<pre><code>npm install react-router-dom</code></pre>
+
+<h4>Routes</h4>
+<pre><code>import { BrowserRouter, Routes, Route } from "react-router-dom"
+
+&lt;BrowserRouter&gt;
+  &lt;Navbar /&gt;
+  &lt;Routes&gt;
+    &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+    &lt;Route path="/users" element={&lt;Users /&gt;} /&gt;
+    &lt;Route path="/users/:id" element={&lt;UserDetail /&gt;} /&gt;
+  &lt;/Routes&gt;
+&lt;/BrowserRouter&gt;</code></pre>
+
+<h4>Navigation</h4>
+<pre><code>import { Link, useNavigate, useParams } from "react-router-dom"
+
+// Lien cliquable
+&lt;Link to="/users"&gt;Users&lt;/Link&gt;
+
+// Passer des données via le Link
+&lt;Link to={`/users/${id}`} state={{ user }}&gt;Voir&lt;/Link&gt;
+
+// Naviguer par code
+const navigate = useNavigate()
+navigate("/users")
+
+// Récupérer un paramètre d'URL (/users/42 → id = "42")
+const { id } = useParams()
+
+// Récupérer le state passé via Link
+const { state } = useLocation()</code></pre>
+
+<h4>Protéger une route</h4>
+<pre><code>import { Navigate } from "react-router-dom"
+
+const { user } = useContext(AuthContext)
+if (!user) return &lt;Navigate to="/login" /&gt;</code></pre>
+
+<hr />
+
+<h2>9. React Query (TanStack Query)</h2>
+<h3 id="react-query">React Query (TanStack Query)</h3>
+
+<h4>Setup</h4>
+<pre><code>npm install @tanstack/react-query</code></pre>
+
+<pre><code>// App.tsx
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+const queryClient = new QueryClient()
+
+&lt;QueryClientProvider client={queryClient}&gt;
+  &lt;App /&gt;
+&lt;/QueryClientProvider&gt;</code></pre>
+
+<h4>Fetch des données</h4>
+<pre><code>import { useQuery } from "@tanstack/react-query"
+
+const { data, isLoading, error } = useQuery({
+  queryKey: ["users"],          // identifiant du cache
+  queryFn: async () => {        // fonction de fetch
+    const res = await fetch("/api/users")
+    if (!res.ok) throw new Error("Erreur")
+    return res.json()
+  },
+})</code></pre>
+
+<h4>Fetch avec paramètre</h4>
+<pre><code>const { data: user } = useQuery({
+  queryKey: ["users", id],  // cache différent par id
+  queryFn: () => fetch(`/api/users/${id}`).then(r => r.json()),
+})</code></pre>
+
+<h4>Avantages vs useEffect + fetch</h4>
+<pre><code>✅ Cache automatique (retour instantané sur une page déjà visitée)
+✅ Refetch en arrière-plan
+✅ Retry sur erreur
+✅ Loading/error gérés automatiquement
+✅ Zéro useState/useEffect à écrire</code></pre>
+
+<hr />
+
+<h2>10. Zustand (State Global)</h2>
+<h3 id="zustand">Zustand + immer</h3>
+
+<h4>Setup</h4>
+<pre><code>npm install zustand</code></pre>
+
+<h4>Créer un store</h4>
+<pre><code>// store/useAuthStore.ts
+import { create } from "zustand"
+
+type AuthStore = {
+  user: { name: string; email: string } | null
+  login: (name: string, email: string) => void
+  logout: () => void
+}
+
+const useAuthStore = create&lt;AuthStore&gt;((set) => ({
+  user: null,
+  login: (name, email) => set({ user: { name, email } }),
+  logout: () => set({ user: null }),
+}))
+
+export default useAuthStore</code></pre>
+
+<h4>Utiliser (n'importe où, sans Provider)</h4>
+<pre><code>const { user, login, logout } = useAuthStore()</code></pre>
+
+<h4>Sélecteurs (performance)</h4>
+<pre><code>// MAUVAIS — re-render si n'importe quoi change dans le store
+const { contacts } = useContactStore()
+
+// BON — re-render seulement quand contacts change
+const contacts = useContactStore((state) => state.contacts)</code></pre>
+
+<h4>Avec immer (objets profonds)</h4>
+<pre><code>npm install immer</code></pre>
+
+<pre><code>import { create } from "zustand"
+import { immer } from "zustand/middleware/immer"
+
+const useStore = create&lt;Store&gt;()(
+  immer((set) => ({
+    contacts: [],
+
+    updatePhone: (id, phone) =>
+      set((state) => {
+        const contact = state.contacts.find((c) => c.id === id)
+        if (contact) contact.communication.phone = phone
+        // immer gère l'immutabilité, tu mutes directement
+      }),
+  }))
+)</code></pre>
+
+<h4>Context vs Zustand</h4>
+<pre><code>Context : besoin d'un Provider, boilerplate, ok pour 2-3 contexts
+Zustand : zéro Provider, simple, scalable, recommandé pour tout le reste</code></pre>
+
+<hr />
+
+<h2>11. React Hook Form + Zod</h2>
+<h3 id="hook-form">React Hook Form + Zod</h3>
+
+<h4>Setup</h4>
+<pre><code>npm install react-hook-form zod @hookform/resolvers</code></pre>
+
+<h4>Schéma de validation Zod</h4>
+<pre><code>import { z } from "zod"
+
+const schema = z.object({
+  firstName: z.string().min(1, "Prénom requis"),
+  email: z.string().email("Email invalide"),
+  phone: z.string().min(10, "Min 10 caractères").optional().or(z.literal("")),
+  message: z.string().min(10, "Min 10 caractères").max(500, "Max 500"),
+})
+
+type FormData = z.infer&lt;typeof schema&gt; // génère le type automatiquement</code></pre>
+
+<h4>Formulaire complet</h4>
+<pre><code>import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+
+const { register, handleSubmit, reset, control, formState: { errors, isSubmitting } } = useForm&lt;FormData&gt;({
+  resolver: zodResolver(schema),
+  defaultValues: { firstName: "", email: "", phone: "", message: "" },
+})
+
+const onSubmit = (data: FormData) => {
+  console.log("validé:", data)
+  reset()
+}
+
+&lt;form onSubmit={handleSubmit(onSubmit)}&gt;
+  &lt;input {...register("firstName")} /&gt;
+  {errors.firstName &amp;&amp; &lt;span&gt;{errors.firstName.message}&lt;/span&gt;}
+
+  &lt;input {...register("email")} /&gt;
+  {errors.email &amp;&amp; &lt;span&gt;{errors.email.message}&lt;/span&gt;}
+
+  &lt;button type="submit" disabled={isSubmitting}&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+<h4>Mémo Zod</h4>
+<pre><code>z.string()                  // string
+z.string().min(1)           // non vide
+z.string().email()          // email
+z.string().regex(/.../  )   // regex
+z.string().optional()       // pas obligatoire
+z.number().min(0).max(100)  // nombre
+z.boolean()                 // booléen
+z.enum(["a", "b"])          // choix
+z.array(z.string())         // tableau
+z.object({ ... })           // objet</code></pre>
+
+<h4>Mémo React Hook Form</h4>
+<pre><code>register("champ")           // connecte un input
+handleSubmit(onSubmit)       // valide puis appelle onSubmit
+reset()                      // vide les champs
+watch("champ")               // écoute en temps réel
+setValue("champ", val)       // change par code
+getValues()                  // récupère tout
+formState.errors             // erreurs
+formState.isSubmitting       // en cours d'envoi
+formState.isDirty            // modifié
+formState.isValid            // tout valide</code></pre>
+
+<hr />
+
+<h2>12. Tests (React Testing Library)</h2>
+<h3 id="tests">Tests (React Testing Library)</h3>
+
+<h4>Setup</h4>
+<pre><code>npm install -D vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom</code></pre>
+
+<pre><code>// vitest.config.ts
+import { defineConfig } from "vitest/config"
+
+export default defineConfig({
+  test: {
+    globals: true,
+    environment: "jsdom",
+    setupFiles: "./src/test/setup.ts",
+  },
+})
+
+// src/test/setup.ts
+import "@testing-library/jest-dom"</code></pre>
+
+<h4>Exemple de test complet</h4>
+<pre><code>import { render, screen } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
+import { describe, it, expect, vi } from "vitest"
+
+describe("LoginForm", () => {
+  it("appelle onLogin avec les bonnes valeurs", async () => {
+    const mockLogin = vi.fn()
+    const user = userEvent.setup()
+    render(&lt;LoginForm onLogin={mockLogin} /&gt;)
+
+    await user.type(screen.getByLabelText("Email"), "test@mail.com")
+    await user.type(screen.getByLabelText("Mot de passe"), "123456")
+    await user.click(screen.getByRole("button", { name: "Se connecter" }))
+
+    expect(mockLogin).toHaveBeenCalledWith("test@mail.com", "123456")
+  })
+})</code></pre>
+
+<h4>Mémo sélecteurs (par priorité)</h4>
+<pre><code>screen.getByRole("button", { name: "Envoyer" })  // le meilleur
+screen.getByLabelText("Email")                    // par label
+screen.getByPlaceholderText("Recherche...")       // par placeholder
+screen.getByText("Bienvenue")                     // par texte
+screen.getByTestId("mon-id")                      // dernier recours
+
+// get = throw si pas trouvé
+// query = retourne null si pas trouvé
+// find = attend (async) que l'élément apparaisse</code></pre>
+
+<h4>Mémo actions</h4>
+<pre><code>const user = userEvent.setup()
+await user.click(element)
+await user.type(input, "texte")
+await user.clear(input)
+await user.selectOptions(select, "a")</code></pre>
+
+<h4>Mémo assertions</h4>
+<pre><code>expect(el).toBeInTheDocument()
+expect(el).toHaveTextContent("X")
+expect(el).toBeDisabled()
+expect(el).toHaveValue("X")
+expect(mockFn).toHaveBeenCalledWith(x)
+expect(mockFn).toHaveBeenCalledTimes(n)</code></pre>
+
+<hr />
+
+<h2>13. Structure de projet</h2>
+<h3 id="structure">Structure de projet</h3>
+
+<pre><code>src/
+├── api/           → Appels API (fetch, endpoints)
+├── components/    → UI pure réutilisable (Button, SearchInput)
+├── features/      → Composants métier (PartList, PartDetail)
+├── hooks/         → Custom hooks (useFetch, useDebounce)
+├── store/         → Zustand stores (usePartStore)
+├── types/         → Types TypeScript (Part, Document)
+├── utils/         → Fonctions pures (formatDate, sortBy)
+├── test/          → Setup des tests
+├── App.tsx        → Point d'entrée du widget
+└── main.tsx</code></pre>
+
+<h4>Règle de rangement</h4>
+<pre><code>Appel API ?                    → api/
+Composant UI réutilisable ?    → components/
+Composant métier spécifique ?  → features/
+Hook réutilisable ?            → hooks/
+Store Zustand ?                → store/
+Type TypeScript ?              → types/
+Fonction pure sans React ?     → utils/</code></pre>
+
+<hr />
+
+<h2>14. Les erreurs classiques à éviter</h2>
+
+<pre><code>// ❌ Muter le state
+todos.push(newTodo)
+
+// ❌ Oublier la key dans un .map()
+{todos.map((t) => &lt;p&gt;{t.name}&lt;/p&gt;)}
+
+// ❌ Appeler une fonction au lieu de la passer
+&lt;button onClick={handleClick()}&gt;  // exécute au render
+&lt;button onClick={handleClick}&gt;    // exécute au clic
+
+// ❌ useEffect sans dépendances (boucle infinie)
+useEffect(() => { fetchData() })  // relance à chaque render
+
+// ❌ Oublier le cleanup
+useEffect(() => {
+  setInterval(() => { ... }, 1000)  // fuite mémoire
+}, [])
+
+// ❌ any partout
+const [data, setData] = useState&lt;any&gt;([])  // type correctement
+
+// ❌ useState pour une valeur dérivée
+const [filtered, setFiltered] = useState(...)  // juste un const
+const filtered = todos.filter(...)              // suffisant</code></pre>
+
+<hr />
+
+<h2>15. Commandes utiles</h2>
+
+<pre><code># Créer un projet
+npm create vite@latest mon-projet -- --template react-ts
+
+# Installer les dépendances courantes
+npm install react-router-dom
+npm install @tanstack/react-query
+npm install zustand immer
+npm install react-hook-form zod @hookform/resolvers
+npm install -D vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom
+
+# Dev
+npm run dev
+
+# Tests
+npx vitest
+
+# Build production
+npm run build</code></pre>
+
+</body>
+</html>

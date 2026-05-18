@@ -1,0 +1,142 @@
+La règle de chaque dossier
+api/ — les appels réseau, rien d'autre :
+tsx// api/client.ts — config de base
+const BASE_URL = "https://3dexperience.example.com/api"
+
+export const apiClient = async (endpoint: string) => {
+  const res = await fetch(`${BASE_URL}${endpoint}`, {
+    headers: {
+      "Content-Type": "application/json",
+      // token d'auth ici
+    },
+  })
+  if (!res.ok) throw new Error("Erreur API")
+  return res.json()
+}
+
+// api/parts.ts — endpoints pièces
+import { apiClient } from "./client"
+import type { Part } from "../types/Part"
+
+export const getParts = (): Promise<Part[]> => apiClient("/parts")
+export const getPartById = (id: string): Promise<Part> => apiClient(`/parts/${id}`)
+components/ — UI pure, réutilisable, aucune logique métier :
+tsx// components/SearchInput.tsx
+type Props = {
+  value: string
+  onChange: (value: string) => void
+  placeholder?: string
+}
+
+const SearchInput = ({ value, onChange, placeholder }: Props) => {
+  return (
+    <input
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+    />
+  )
+}
+
+export default SearchInput
+features/ — composants métier qui assemblent les components + hooks + store :
+tsx// features/PartList/PartList.tsx
+import { useQuery } from "@tanstack/react-query"
+import { getParts } from "../../api/parts"
+import SearchInput from "../../components/SearchInput"
+import PartItem from "./PartItem"
+import { useState, useMemo } from "react"
+
+const PartList = () => {
+  const [search, setSearch] = useState("")
+  const { data: parts, isLoading, error } = useQuery({
+    queryKey: ["parts"],
+    queryFn: getParts,
+  })
+
+  const filtered = useMemo(() => {
+    if (!parts) return []
+    return parts.filter((p) =>
+      p.name.toLowerCase().includes(search.toLowerCase())
+    )
+  }, [parts, search])
+
+  if (isLoading) return <p>Chargement...</p>
+  if (error) return <p>Erreur</p>
+
+  return (
+    <div>
+      <SearchInput value={search} onChange={setSearch} placeholder="Rechercher..." />
+      {filtered.map((part) => (
+        <PartItem key={part.id} part={part} />
+      ))}
+    </div>
+  )
+}
+
+export default PartList
+hooks/ — logique réutilisable entre composants :
+tsx// hooks/useDebounce.ts
+import { useState, useEffect } from "react"
+
+const useDebounce = (value: string, delay: number) => {
+  const [debounced, setDebounced] = useState(value)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(value), delay)
+    return () => clearTimeout(timer)
+  }, [value, delay])
+
+  return debounced
+}
+
+export default useDebounce
+tsx// hooks/useParts.ts — custom hook qui wrappe React Query
+import { useQuery } from "@tanstack/react-query"
+import { getParts, getPartById } from "../api/parts"
+
+export const useParts = () => useQuery({
+  queryKey: ["parts"],
+  queryFn: getParts,
+})
+
+export const usePart = (id: string) => useQuery({
+  queryKey: ["parts", id],
+  queryFn: () => getPartById(id),
+})
+types/ — types partagés :
+tsx// types/Part.ts
+export type Part = {
+  id: string
+  name: string
+  revision: string
+  status: "draft" | "released" | "obsolete"
+  owner: string
+  createdAt: string
+  updatedAt: string
+}
+utils/ — fonctions pures, zéro React :
+tsx// utils/formatDate.ts
+export const formatDate = (date: string) => {
+  return new Intl.DateTimeFormat("fr-FR").format(new Date(date))
+}
+
+// utils/sortBy.ts
+export const sortBy = <T>(arr: T[], key: keyof T, order: "asc" | "desc" = "asc") => {
+  return [...arr].sort((a, b) => {
+    if (a[key] < b[key]) return order === "asc" ? -1 : 1
+    if (a[key] > b[key]) return order === "asc" ? 1 : -1
+    return 0
+  })
+}
+
+La règle d'or
+Tu te demandes où mettre un fichier ?
+
+→ C'est un appel API ?              → api/
+→ C'est un composant UI réutilisable ? → components/
+→ C'est un composant métier ?       → features/
+→ C'est un hook ?                   → hooks/
+→ C'est un store Zustand ?          → store/
+→ C'est un type ?                   → types/
+→ C'est une fonction pure sans React ? → utils/
