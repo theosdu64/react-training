@@ -12,6 +12,8 @@ const useFetch = <T,>(url: string) => {
         const res = await fetch(url)
         if (!res.ok) throw new Error("Erreur fetch")
         const result = await res.json()
+        console.log(result);
+        
         setData(result)
       } catch {
         setError("Erreur lors du fetch " + url)

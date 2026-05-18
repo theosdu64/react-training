@@ -1,12 +1,16 @@
 // import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./App.css";
-import Home from "./components/navComponent/Home";
+import Home from "./apirestcountries/p/home";
 import User from "./components/navComponent/User";
 import UserDetail from "./components/navComponent/UserDetail";
 import Navbar from "./components/navComponent/Navbar";
 import ContactSearchCallBack from "./components/useCallback/useCallBackTest";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import Searchtest from "./page3dx/page/searchtest";
+import SearchMultipletest from "./page3dx/page/searchmultipletest";
+import MultipleComp from "./page3dx/page/multpleComp";
+import SwitchStatus from "./page3dx/page/switchStatus";
 // import ContactSearch from "./components/useMemo/contactSearch";
 // import AuthProvider from "./components/useContextAuth/components/AuthProvider";
 // import LoginForm from "./components/useContextAuth/userComponent/LoginForm";
@@ -36,6 +40,10 @@ export function App() {
       <Route path="/users" element={<User />} ></Route>
       <Route path="/users/:id" element={<UserDetail />} ></Route>
       <Route path="/cback" element={<ContactSearchCallBack />} ></Route>
+      <Route path="/search" element={<Searchtest />} ></Route>
+      <Route path="/searchmul" element={<SearchMultipletest />} ></Route>
+      <Route path="/multipleconditionalcomp" element={<MultipleComp />} ></Route>
+      <Route path="/switchcomp" element={<SwitchStatus />} ></Route>
      </Routes>
     </BrowserRouter>
     </QueryClientProvider>
